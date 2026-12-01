@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en" data-cw="street">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KROK One — the everyday running shoe from Kyiv</title>
+<meta name="description" content="KROK One is a 212-gram daily running shoe designed in Kyiv. Spin it in 3D, pick one of three colourways and join the Saturday run club.">
+<meta name="theme-color" content="#f4f3ee">
+<meta property="og:title" content="KROK One — the everyday running shoe from Kyiv">
+<meta property="og:description" content="212 grams, 4 mm drop, three colourways. Spin it in 3D.">
+<meta property="og:image" content="media/img/track-orange.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0d0d'/%3E%3Cpath d='M9 7v18M9 17l11-10M14 13l8 12' stroke='%23ff4f7b' stroke-width='3.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="media/model/krok-one.glb" as="fetch" type="model/gltf-binary" crossorigin>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<a class="skip" href="#shop">Skip to the shop</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-row">
+    <a class="logo" href="#top" aria-label="KROK, back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 7v18M9 17l11-10M14 13l8 12"/></svg>
+      <span>KROK</span>
+    </a>
+    <nav class="links" id="navLinks" aria-label="Sections">
+      <a href="#spin">360°</a>
+      <a href="#shop">Shop</a>
+      <a href="#step">The step</a>
+      <a href="#club">Run club</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="bag-btn" id="bagBtn" type="button" aria-label="Bag, 0 items">
+        <span class="bag-label">Bag</span><span class="bag-count" id="bagCount">0</span>
+      </button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 1. HERO: the 3D shoe turns a full 360° as you scroll; callouts point at its parts -->
+  <section class="spin" id="spin">
+    <div class="sticky">
+      <div class="giant" aria-hidden="true"><span>KROK</span></div>
+      <canvas id="spinCanvas" aria-hidden="true"></canvas>
+      <div class="loader" id="loader" aria-hidden="true"><span id="loaderBar"></span><em id="loaderText">Loading 3D shoe</em></div>
+      <img class="fallback" id="spinFallback" src="media/img/sneakers-bw.webp" alt="" hidden>
+      <div class="hots" id="hots" aria-hidden="true"></div>
+      <div class="wrap spin-copy">
+        <p class="eyebrow">KROK One · daily trainer · €129</p>
+        <h1 class="spin-title"><span class="line"><span>The everyday</span></span><span class="line"><span>running shoe</span></span><span class="line"><span>from <em>Kyiv.</em></span></span></h1>
+        <div class="spin-cta">
+          <a class="btn btn-solid" href="#shop">Choose your colourway</a>
+          <a class="btn btn-line" href="#step">See it run</a>
+        </div>
+      </div>
+      <div class="readout" aria-hidden="true">
+        <div><span>Rotation</span><b id="degOut">000°</b></div>
+        <div><span>Weight</span><b>212 g</b></div>
+      </div>
+      <p class="scroll-hint" aria-hidden="true">Scroll to turn it <i></i></p>
+    </div>
+  </section>
+
+  <!-- 2. SHOP: drag to rotate, swatches swap the real material variant -->
+  <section class="shop" id="shop">
+    <div class="wrap shop-grid">
+      <div class="stage" id="stage">
+        <canvas id="shopCanvas" aria-label="KROK One in 3D. Drag to rotate."></canvas>
+        <p class="drag-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16M4 12l4-4M4 12l4 4M20 12l-4-4M20 12l-4 4"/></svg>Drag to rotate</p>
+      </div>
+      <form class="buy" id="buyForm" novalidate>
+        <p class="eyebrow">Shop · free returns for 30 days</p>
+        <h2>KROK One</h2>
+        <p class="cw-name"><span id="cwName">Podil Night</span> · <span class="price">€129</span></p>
+        <p class="cw-text" id="cwText">Black knit with signal-pink stripes. Hides city dust, shows up in headlights.</p>
+
+        <fieldset class="swatches">
+          <legend>Colourway</legend>
+          <label class="sw"><input type="radio" name="cw" value="street" checked><span style="--a:#16161a;--b:#ff4f7b"></span><b>Podil Night</b></label>
+          <label class="sw"><input type="radio" name="cw" value="beach"><span style="--a:#e9cfcf;--b:#c98a8f"></span><b>Blossom</b></label>
+          <label class="sw"><input type="radio" name="cw" value="midnight"><span style="--a:#1d8fd6;--b:#0f4f86"></span><b>Dnipro Blue</b></label>
+        </fieldset>
+
+        <fieldset class="sizes" id="sizes" aria-describedby="sizeErr">
+          <legend>Size <small>EU · runs true to size</small></legend>
+          <div class="size-grid" id="sizeGrid"></div>
+        </fieldset>
+        <p class="err" id="sizeErr" hidden>Pick a size first</p>
+
+        <button class="btn btn-solid wide add" id="addBtn" type="submit">Add to bag · €129</button>
+        <ul class="perks">
+          <li>Free shipping across Ukraine and the EU</li>
+          <li>30-day returns, even after a run</li>
+        </ul>
+      </form>
+    </div>
+  </section>
+
+  <!-- 3. THE STEP: video frames scrubbed by scroll, a runner lands on the camera -->
+  <section class="step" id="step">
+    <div class="sticky">
+      <div class="wrap step-grid">
+        <div class="step-copy">
+          <p class="eyebrow">The step</p>
+          <h2>One stride, 212 grams.</h2>
+          <ol class="stats" id="stats">
+            <li data-at="0.12"><b><span data-to="4">0</span> mm</b><span>heel-to-toe drop</span></li>
+            <li data-at="0.34"><b><span data-to="32">0</span>/<span data-to="28">0</span> mm</b><span>stack, heel and forefoot</span></li>
+            <li data-at="0.56"><b><span data-to="212">0</span> g</b><span>per shoe in EU 42</span></li>
+            <li data-at="0.78"><b><span data-to="800">0</span> km</b><span>before the outsole wears through</span></li>
+          </ol>
+        </div>
+        <div class="step-frame">
+          <canvas id="stepCanvas" aria-hidden="true"></canvas>
+          <div class="step-bar" aria-hidden="true"><span id="stepBar"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. WHERE IT RUNS: horizontal gallery pinned on desktop, swipe row on phones -->
+  <section class="where" id="where">
+    <div class="where-pin">
+      <div class="wrap where-head">
+        <p class="eyebrow">Where it runs</p>
+        <h2>Tested on five surfaces before we sold a pair</h2>
+      </div>
+      <div class="rail" id="rail">
+        <article class="card"><img src="media/img/sneakers-bw.webp" alt="Runner's feet on stone paving" loading="lazy" width="1600" height="900"><div><span>01</span><h3>Cobbles</h3><p>Podil's stones are uneven and slick after rain. The rubber lugs are 3 mm deep for that.</p></div></article>
+        <article class="card"><img src="media/img/track-orange.webp" alt="Runner on a red athletics track" loading="lazy" width="1600" height="900"><div><span>02</span><h3>Track</h3><p>Intervals on the stadium oval. The forefoot rocker keeps turnover quick.</p></div></article>
+        <article class="card"><img src="media/img/lacing.webp" alt="Hands tying running shoe laces" loading="lazy" width="1280" height="720"><div><span>03</span><h3>Laces</h3><p>Flat, textured laces. One double knot holds for a half marathon.</p></div></article>
+        <article class="card"><img src="media/img/bridge-dawn.webp" alt="Runner silhouetted under a bridge at dawn" loading="lazy" width="1280" height="720"><div><span>04</span><h3>Dawn</h3><p>Reflective heel tab, visible at 150 m in car headlights.</p></div></article>
+        <article class="card"><img src="media/img/silhouette.webp" alt="Runner seen from behind on an empty square at dusk" loading="lazy" width="1600" height="900"><div><span>05</span><h3>Long run</h3><p>Foam that still feels the same at kilometre 25 as at kilometre 1.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. RUN CLUB -->
+  <section class="club" id="club">
+    <video class="club-video" src="media/video/dawn-run.mp4" poster="media/img/bridge-dawn.webp" autoplay muted loop playsinline aria-hidden="true"></video>
+    <div class="club-shade"></div>
+    <div class="wrap club-grid">
+      <div class="club-copy">
+        <p class="eyebrow">Saturday run club</p>
+        <h2>Run with us on Trukhaniv Island</h2>
+        <p class="lead">Every Saturday at 8:00. Five or ten kilometres at a talking pace, then coffee. Free, and you can test any KROK pair in your size.</p>
+        <button class="pause" id="pauseVid" type="button">Pause video</button>
+      </div>
+      <form class="club-form" id="clubForm" novalidate>
+        <p class="next" id="nextRun">Next run: Saturday</p>
+        <label for="cName">Name</label>
+        <input id="cName" autocomplete="given-name" placeholder="Olena">
+        <p class="err" id="cNameErr" hidden></p>
+        <label for="cEmail">Email</label>
+        <input id="cEmail" type="email" autocomplete="email" placeholder="you@example.com">
+        <p class="err" id="cEmailErr" hidden></p>
+        <fieldset class="dist">
+          <legend>Distance</legend>
+          <label><input type="radio" name="dist" value="5" checked><span>5 km</span></label>
+          <label><input type="radio" name="dist" value="10"><span>10 km</span></label>
+        </fieldset>
+        <button class="btn btn-solid wide" type="submit">Save my spot</button>
+        <div class="note" id="clubNote" role="status" hidden></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-word" aria-hidden="true">KROK</div>
+    <div class="foot-cols">
+      <div><b>Studio</b><p>Podil, Kyiv<br>Fittings Thu–Sun, 11:00–19:00</p></div>
+      <div><b>Help</b><p>Shipping across Ukraine and the EU<br>30-day returns</p></div>
+      <div><b>Contact</b><p>hello@krok.example<br>@krok.run</p></div>
+    </div>
+    <p class="foot-note">Portfolio concept site; the brand is fictional. 3D model: “Materials Variants Shoe” © Shopify, CC BY 4.0, via Khronos glTF Sample Assets. Video and photos: Mixkit (free licence).</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="scrim" id="drawerScrim"></div>
+  <aside class="panel" id="drawerPanel" role="dialog" aria-modal="true" aria-labelledby="bagTitle">
+    <header class="panel-head">
+      <h2 id="bagTitle">Bag</h2>
+      <p class="sr-only" id="bagLive" role="status" aria-live="polite"></p>
+      <button class="x" id="drawerClose" type="button" aria-label="Close bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+
+    <div id="stepBag" class="pstep">
+      <div class="empty" id="bagEmpty">
+        <p><b>Your bag is empty.</b><br>Three colourways, sizes EU 38 to 46.</p>
+        <button class="btn btn-solid" id="bagEmptyGo" type="button">Go to the shop</button>
+      </div>
+      <ul class="bag-list" id="bagList"></ul>
+      <div class="panel-foot" id="bagFoot">
+        <form class="promo" id="promoForm" novalidate>
+          <label for="promoIn">Promo code</label>
+          <div class="promo-row"><input id="promoIn" autocomplete="off" placeholder="Try KROK10"><button class="btn btn-line" type="submit">Apply</button></div>
+          <p class="err" id="promoMsg" hidden></p>
+        </form>
+        <dl class="sum">
+          <div><dt>Subtotal</dt><dd id="sumSub">€0</dd></div>
+          <div id="sumDiscRow" hidden><dt>KROK10</dt><dd id="sumDisc">−€0</dd></div>
+          <div><dt>Shipping</dt><dd id="sumShip">—</dd></div>
+          <div class="tot"><dt>Total</dt><dd id="sumTotal">€0</dd></div>
+        </dl>
+        <button class="btn btn-solid wide" id="toCheckout" type="button">Checkout</button>
+      </div>
+    </div>
+
+    <form id="stepShip" class="pstep ship" novalidate hidden>
+      <div class="ship-fields">
+        <label for="shName">Full name</label>
+        <input id="shName" autocomplete="name" placeholder="Olena Koval">
+        <p class="err" id="shNameErr" hidden></p>
+        <label for="shEmail">Email</label>
+        <input id="shEmail" type="email" autocomplete="email" placeholder="you@example.com">
+        <p class="err" id="shEmailErr" hidden></p>
+        <div class="two">
+          <div><label for="shCity">City</label><input id="shCity" autocomplete="address-level2" placeholder="Lviv"><p class="err" id="shCityErr" hidden></p></div>
+          <div><label for="shZip">Postcode</label><input id="shZip" autocomplete="postal-code" placeholder="79000"><p class="err" id="shZipErr" hidden></p></div>
+        </div>
+        <label for="shAddr">Street and number</label>
+        <input id="shAddr" autocomplete="street-address" placeholder="Rynok Square 10">
+        <p class="err" id="shAddrErr" hidden></p>
+      </div>
+      <div class="panel-foot">
+        <dl class="sum"><div class="tot"><dt>Pay on delivery</dt><dd id="shipTotal">€0</dd></div></dl>
+        <button class="btn btn-solid wide" type="submit">Place order</button>
+        <button class="btn btn-line wide" id="backBag" type="button">Back to bag</button>
+      </div>
+    </form>
+
+    <div id="stepDone" class="pstep done" hidden>
+      <div class="done-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <p class="order-no" id="orderNo"></p>
+      <p id="doneText"></p>
+      <p class="demo">This is a portfolio demo: no order is actually sent.</p>
+      <button class="btn btn-solid wide" id="doneClose" type="button">Back to the site</button>
+    </div>
+  </aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

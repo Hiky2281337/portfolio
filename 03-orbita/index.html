@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orbita — rideshare to low Earth orbit for CubeSats</title>
+<meta name="description" content="Book a CubeSat slot on a shared Orbita launch to sun-synchronous, polar or inclined low Earth orbit. From €24,000 per 1U. Next launch 14 March 2027.">
+<meta name="theme-color" content="#05070a">
+<meta property="og:title" content="Orbita — rideshare to low Earth orbit for CubeSats">
+<meta property="og:description" content="Book a CubeSat slot on a shared launch. From €24,000 per 1U.">
+<meta property="og:image" content="media/img/orbitday.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305070a'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%237cc4ff'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5' fill='none' stroke='%23ff6a2b' stroke-width='2' transform='rotate(-24 16 16)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="media/launch/f001.webp" media="(min-width: 768px), (orientation: landscape)">
+<link rel="preload" as="image" href="media/launch-m/f001.webp" media="(max-width: 767px) and (orientation: portrait)">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#hero" aria-label="Orbita, back to top">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6" fill="currentColor"/><ellipse cx="16" cy="16" rx="14" ry="5.2" fill="none" stroke="var(--accent)" stroke-width="2" transform="rotate(-24 16 16)"/></svg>
+    <span>ORBITA</span>
+  </a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="links" aria-label="Open menu"><i></i><i></i></button>
+  <nav class="links" id="links" aria-label="Main">
+    <a href="#orbits">Orbits</a>
+    <a href="#flight">Flight test</a>
+    <a href="#manifest">Manifest</a>
+    <a href="#range">The range</a>
+    <a href="#faq">FAQ</a>
+    <a class="links-book" href="#book">Book a slot</a>
+  </nav>
+  <a class="btn btn-accent nav-book" href="#book">Book a slot</a>
+</header>
+
+<canvas id="globe" aria-hidden="true"></canvas>
+<p class="gl-loader" id="glLoader" aria-hidden="true"><i></i><span>Loading Earth</span></p>
+
+<main id="main">
+  <!-- 1. Hero: the globe pulls back and the orbits draw in -->
+  <section class="hero" id="hero" aria-labelledby="heroTitle">
+    <div class="hero-stick">
+      <div class="hero-copy" id="heroCopy">
+        <p class="eyebrow">Orbita · launch services from Dnipro, Ukraine</p>
+        <h1 id="heroTitle">Rideshare to low Earth orbit for CubeSats.</h1>
+        <p class="lead">Book a slot on a shared Orbita launch, from a single 1U to a 12U. We integrate your satellite, fly it and release it into the orbit you picked.</p>
+        <ul class="facts">
+          <li><b>€24,000</b><span>from, per 1U</span></li>
+          <li><b>14 Mar 2027</b><span>next launch</span></li>
+          <li><b>4 orbits</b><span>450 to 600 km</span></li>
+        </ul>
+        <div class="ctas">
+          <a class="btn btn-accent" href="#book">Book a slot</a>
+          <a class="btn btn-ghost" href="#orbits">Compare orbits</a>
+        </div>
+      </div>
+      <div class="hero-spot" id="heroSpot" aria-hidden="true"></div>
+      <div class="hero-two" id="heroTwo">
+        <p class="eyebrow">What you get on every mission</p>
+        <ol class="callouts">
+          <li><b>One integration team</b><span>We fit your satellite to the dispenser at our Dnipro clean room.</span></li>
+          <li><b>Release within 3 hours</b><span>Every payload leaves the stage on the first or second revolution.</span></li>
+          <li><b>Photos of your separation</b><span>Two cameras on the dispenser film each release.</span></li>
+        </ol>
+      </div>
+      <p class="scroll-cue" id="scrollCue" aria-hidden="true">Scroll to pull back <i></i></p>
+    </div>
+  </section>
+
+  <!-- 2. Flight test: scroll-scrubbed launch footage with telemetry -->
+  <section class="flight" id="flight" aria-labelledby="flightTitle">
+    <div class="flight-stick">
+      <canvas id="launchCanvas" aria-hidden="true"></canvas>
+      <div class="flight-shade" aria-hidden="true"></div>
+      <div class="flight-copy">
+        <p class="eyebrow">Flight test KR-7 · suborbital</p>
+        <h2 id="flightTitle">From the rail to 35&nbsp;km in 58&nbsp;seconds.</h2>
+        <ol class="chapters" id="chapters">
+          <li data-at="0"><b>Countdown</b><span>Range clear, telemetry locked.</span></li>
+          <li data-at="0.16"><b>Ignition</b><span>3.2 tonnes of thrust off the rail.</span></li>
+          <li data-at="0.36"><b>Burnout at 14 s</b><span>Mach 3.4, guidance holding 86°.</span></li>
+          <li data-at="0.66"><b>Coast to 35 km</b><span>Every channel recorded for the orbital stage.</span></li>
+        </ol>
+      </div>
+      <dl class="telemetry" aria-label="Flight telemetry">
+        <div><dt>Time</dt><dd id="tT">T−00:03</dd></div>
+        <div><dt>Altitude</dt><dd id="tAlt">0.0 km</dd></div>
+        <div><dt>Velocity</dt><dd id="tVel">0 m/s</dd></div>
+      </dl>
+      <div class="flight-bar" aria-hidden="true"><i id="flightBar"></i></div>
+    </div>
+  </section>
+
+  <!-- 3. Orbits: the globe comes back with one orbit highlighted -->
+  <section class="orbits" id="orbits" aria-labelledby="orbitsTitle">
+    <div class="orbit-view" id="orbitView">
+      <div class="orbit-drag" id="orbitDrag" aria-hidden="true"></div>
+      <p class="drag-hint" aria-hidden="true">Drag to turn the Earth</p>
+      <img class="orbit-fallback" id="orbitFallback" src="media/img/night.webp" alt="" hidden>
+    </div>
+    <div class="orbit-panel">
+      <p class="eyebrow">Four orbits, one price list</p>
+      <h2 id="orbitsTitle">Pick the orbit your mission needs.</h2>
+      <div class="tabs" role="tablist" aria-label="Orbits" id="orbitTabs">
+        <button role="tab" id="tab-sso" aria-controls="orbitInfo" aria-selected="true" data-orbit="sso">Sun-synchronous</button>
+        <button role="tab" id="tab-polar" aria-controls="orbitInfo" aria-selected="false" tabindex="-1" data-orbit="polar">Polar</button>
+        <button role="tab" id="tab-mid" aria-controls="orbitInfo" aria-selected="false" tabindex="-1" data-orbit="mid">51.6°</button>
+        <button role="tab" id="tab-low" aria-controls="orbitInfo" aria-selected="false" tabindex="-1" data-orbit="low">30°</button>
+      </div>
+      <div class="orbit-info" id="orbitInfo" role="tabpanel" aria-labelledby="tab-sso" aria-live="polite">
+        <p class="orbit-note" id="orbitNote"></p>
+        <dl class="readouts">
+          <div><dt>Altitude</dt><dd id="oAlt"></dd></div>
+          <div><dt>Inclination</dt><dd id="oInc"></dd></div>
+          <div><dt>One revolution</dt><dd id="oPer"></dd></div>
+          <div><dt>Velocity</dt><dd id="oVel"></dd></div>
+        </dl>
+        <p class="orbit-price">From <b id="oPrice"></b> per 1U · next launch <b id="oNext"></b></p>
+      </div>
+      <button class="btn btn-accent" id="orbitBook" type="button">Book this orbit</button>
+    </div>
+  </section>
+
+  <!-- 4. Manifest -->
+  <section class="manifest" id="manifest" aria-labelledby="manifestTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="manifestTitle">Six shared launches scheduled through January 2028.</h2>
+        <div class="chips" role="group" aria-label="Filter by orbit" id="chips">
+          <button aria-pressed="true" data-f="all">All</button>
+          <button aria-pressed="false" data-f="sso">Sun-sync</button>
+          <button aria-pressed="false" data-f="polar">Polar</button>
+          <button aria-pressed="false" data-f="mid">51.6°</button>
+          <button aria-pressed="false" data-f="low">30°</button>
+        </div>
+      </div>
+      <ul class="missions" id="missions"></ul>
+      <p class="empty" id="missionsEmpty" hidden>No launches to this orbit yet. Ask us about a dedicated slot.</p>
+    </div>
+  </section>
+
+  <!-- 5. The range -->
+  <section class="range" id="range" aria-labelledby="rangeTitle">
+    <div class="wrap range-grid">
+      <div class="range-copy">
+        <p class="eyebrow">Test range · 140 km from the nearest town</p>
+        <h2 id="rangeTitle">Every engine flies at our own range before it flies your satellite.</h2>
+        <p>Eleven people run the range: four engineers on the rail, three on telemetry, two on safety and two on the recovery truck. KR-7 was our ninth suborbital flight this year, and every one of them fed data into the orbital stage.</p>
+        <ul class="nums">
+          <li><b data-to="9">0</b><span>test flights in 2026</span></li>
+          <li><b data-to="214">0</b><span>telemetry channels per flight</span></li>
+          <li><b data-to="35">0</b><span>km, highest apogee</span></li>
+        </ul>
+      </div>
+      <figure class="ph ph-a"><img src="media/img/range.webp" alt="Range control buildings and vehicles beside a dirt road on a flat steppe" loading="lazy" width="1280" height="720"></figure>
+      <figure class="ph ph-b"><img src="media/img/rail-top.webp" alt="Launch rail seen from a drone directly above, with weights holding its guy lines" loading="lazy" width="1280" height="720"></figure>
+      <figure class="ph ph-c"><img src="media/img/crew.webp" alt="Crew in blue overalls standing beside the launch rail under a clear sky" loading="lazy" width="1280" height="720"></figure>
+      <figure class="ph ph-d"><img src="media/img/rail-wide.webp" alt="The empty launch rail on the steppe with a small flag beside it" loading="lazy" width="1280" height="720"></figure>
+    </div>
+  </section>
+
+  <!-- 6. Deployment -->
+  <section class="deploy" id="deploy" aria-labelledby="deployTitle">
+    <video class="deploy-video" id="deployVideo" muted loop playsinline preload="none" poster="media/img/orbitday.webp" aria-hidden="true">
+      <source data-src="media/video/orbit-m.mp4" media="(max-width: 767px)" type="video/mp4">
+      <source data-src="media/video/orbit.mp4" type="video/mp4">
+    </video>
+    <div class="deploy-shade" aria-hidden="true"></div>
+    <button class="pause" id="pauseVid" type="button">Pause video</button>
+    <div class="wrap deploy-copy">
+      <p class="eyebrow">After separation</p>
+      <h2 id="deployTitle">Your satellite is in orbit before the team leaves the control room.</h2>
+      <ul class="nums nums-lg">
+        <li><b data-to="3">0</b><span>hours from liftoff to the last release</span></li>
+        <li><b data-to="23">0</b><span>payloads released so far</span></li>
+        <li><b data-to="100" data-suffix="%">0</b><span>first contact within 24 hours</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. Book a slot -->
+  <section class="book" id="book" aria-labelledby="bookTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="bookTitle">Book a slot. A 15% deposit holds it.</h2>
+        <ol class="steps" id="steps" aria-label="Booking steps">
+          <li class="on" aria-current="step">1 · Payload</li>
+          <li>2 · Contact</li>
+          <li>3 · Reserved</li>
+        </ol>
+      </div>
+      <div class="book-grid">
+        <div class="book-main">
+          <form id="cfgForm" novalidate>
+            <fieldset>
+              <legend>Satellite size</legend>
+              <div class="seg" id="sizeSeg">
+                <label><input type="radio" name="size" value="1" checked><span>1U<small>10 × 10 × 10 cm</small></span></label>
+                <label><input type="radio" name="size" value="3"><span>3U<small>10 × 10 × 30 cm</small></span></label>
+                <label><input type="radio" name="size" value="6"><span>6U<small>10 × 20 × 30 cm</small></span></label>
+                <label><input type="radio" name="size" value="12"><span>12U<small>20 × 20 × 30 cm</small></span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Number of satellites</legend>
+              <div class="qty">
+                <button type="button" id="qMinus" aria-label="One satellite fewer">−</button>
+                <output id="qOut" aria-live="polite">1</output>
+                <button type="button" id="qPlus" aria-label="One satellite more">+</button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Orbit</legend>
+              <div class="seg seg-sm" id="orbitSeg">
+                <label><input type="radio" name="orbit" value="sso" checked><span>Sun-sync 550</span></label>
+                <label><input type="radio" name="orbit" value="polar"><span>Polar 600</span></label>
+                <label><input type="radio" name="orbit" value="mid"><span>51.6° 450</span></label>
+                <label><input type="radio" name="orbit" value="low"><span>30° 500</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Launch</legend>
+              <label class="field"><span class="sr-only">Launch</span>
+                <select id="missionSel" aria-describedby="capErr"></select>
+              </label>
+              <p class="err" id="capErr" hidden></p>
+            </fieldset>
+            <fieldset>
+              <legend>Extras</legend>
+              <label class="check"><input type="checkbox" id="xInt"><span><b>Integration support</b> Our engineers run the fit check and the vibration test · €3,500 each</span></label>
+              <label class="check"><input type="checkbox" id="xIns"><span><b>Launch insurance</b> Covers the launch and the first 30 days · 7% of launch</span></label>
+              <label class="check"><input type="checkbox" id="xCam"><span><b>Separation video</b> Both dispenser cameras, raw files · €900</span></label>
+            </fieldset>
+            <div class="cfg-foot">
+              <p class="mini-total" aria-hidden="true"><span>Total <b id="miniTotal">€0</b></span><span>Deposit <b id="miniDep">€0</b></span></p>
+              <button class="btn btn-accent btn-wide" type="submit" id="toContact">Continue to contact details</button>
+            </div>
+          </form>
+
+          <form id="contactForm" novalidate hidden>
+            <div class="fields">
+              <label class="field"><span>Your name</span><input id="cName" autocomplete="name" required><em class="err" id="cNameErr" hidden></em></label>
+              <label class="field"><span>Work email</span><input id="cEmail" type="email" autocomplete="email" required><em class="err" id="cEmailErr" hidden></em></label>
+              <label class="field"><span>Company or university</span><input id="cOrg" autocomplete="organization" required><em class="err" id="cOrgErr" hidden></em></label>
+              <label class="field"><span>Satellite name</span><input id="cSat" required><em class="err" id="cSatErr" hidden></em></label>
+              <label class="field field-wide"><span>Mission notes <small>(optional)</small></span><textarea id="cNotes" rows="3" maxlength="600"></textarea></label>
+            </div>
+            <div class="row-btns">
+              <button class="btn btn-ghost" type="button" id="backCfg">Back</button>
+              <button class="btn btn-accent" type="submit">Reserve the slot</button>
+            </div>
+          </form>
+
+          <div class="done" id="done" hidden tabindex="-1">
+            <p class="eyebrow" id="refNo"></p>
+            <h3>Slot held for 14 days.</h3>
+            <p id="doneText"></p>
+            <button class="btn btn-ghost" type="button" id="again">Book another satellite</button>
+          </div>
+        </div>
+
+        <aside class="summary" aria-labelledby="sumTitle">
+          <h3 id="sumTitle">Your quote</h3>
+          <ul id="sumLines"></ul>
+          <p class="sum-total"><span>Total</span><b id="sumTotal">€0</b></p>
+          <p class="sum-dep"><span>Deposit today, 15%</span><b id="sumDep">€0</b></p>
+          <p class="sum-note">Prices exclude VAT. The balance is due 60 days before launch.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FAQ -->
+  <section class="faq" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap faq-grid">
+      <h2 id="faqTitle">Questions teams ask before booking.</h2>
+      <div class="qa">
+        <details><summary>What if the launch slips?</summary><p>Your slot moves with the launch at no cost. If it slips more than 90 days you can move to another launch or take the deposit back in full.</p></details>
+        <details><summary>Which dispensers do you support?</summary><p>Our own 1U, 3U and 6U dispensers plus standard 12U deployers. If your satellite already has a deployer, send us the interface drawing and we confirm fit within a week.</p></details>
+        <details><summary>Do you handle export and frequency paperwork?</summary><p>We file the launch licence and help with the export documents. Frequency coordination stays with you, and we send a checklist on day one.</p></details>
+        <details><summary>When does my satellite have to arrive?</summary><p>Eight weeks before launch at our Dnipro clean room. Integration support customers can send it ten weeks out and we run the fit check for them.</p></details>
+        <details><summary>Can universities pay in instalments?</summary><p>Yes. Universities and non-profits can split the balance into three payments, the last one 30 days before launch.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <a class="logo" href="#hero" aria-label="Orbita, back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6" fill="currentColor"/><ellipse cx="16" cy="16" rx="14" ry="5.2" fill="none" stroke="var(--accent)" stroke-width="2" transform="rotate(-24 16 16)"/></svg>
+      <span>ORBITA</span>
+    </a>
+    <p>Sobornyi district, Dnipro, Ukraine<br><a href="mailto:launch@orbita.example">launch@orbita.example</a></p>
+    <p class="credits">Fictional company, built as a portfolio piece. Earth textures: Solar System Scope, CC BY 4.0. Video and photographs: Mixkit, Mixkit License.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

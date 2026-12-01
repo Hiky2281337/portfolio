@@ -45,62 +45,87 @@
     goTo(el);
   }));
 
-  /* ---------- frame sequence on canvas ---------- */
+  /* ---------- frame sequence on canvas ----------
+     Phones get portrait crops (a third of the bytes, nothing to scale). Every frame is decoded
+     into a bitmap before use, so scrubbing only blits ready images, and the shown frame eases
+     toward the scroll position on each animation frame instead of jumping. */
+  const isPhone = matchMedia('(max-width: 767px) and (orientation: portrait)').matches;
   class Sequence {
-    constructor(canvas, dir, count) {
-      this.c = canvas; this.ctx = canvas.getContext('2d'); this.count = count;
-      this.frames = new Array(count); this.loaded = new Array(count).fill(false);
-      this.current = 0; this.dir = dir;
-      this.resize = this.resize.bind(this);
-      addEventListener('resize', this.resize);
-      this.resize();
-      this.load(0).then(() => this.draw(0));
-      // every 6th frame first (quick preview), then the rest
-      const order = [];
-      for (let i = 0; i < count; i += 6) order.push(i);
-      for (let i = 0; i < count; i++) if (i % 6) order.push(i);
-      let k = 0;
-      const next = () => { if (k >= order.length) return; const i = order[k++]; this.load(i).then(next, next); };
-      for (let n = 0; n < 6; n++) next();
+    constructor(canvas, dir, count, { deferred = false } = {}) {
+      this.c = canvas; this.ctx = canvas.getContext('2d', { alpha: false });
+      this.count = count; this.dir = isPhone ? dir + '-m' : dir;
+      this.bmp = new Array(count); this.state = new Uint8Array(count); // 0 idle, 1 loading, 2 ready
+      this.target = 0; this.pos = 0; this.shown = -1; this.w = 0; this.h = 0;
+      this.active = 0; this.started = false; this.onIdle = null;
+      this.queue = [0];
+      for (const stepN of [8, 4, 2, 1]) for (let i = 0; i < count; i += stepN) this.queue.push(i);
+      this.resize(); addEventListener('resize', () => this.resize());
+      this.tick = this.tick.bind(this); requestAnimationFrame(this.tick);
+      if (!deferred) this.start();
     }
     src(i) { return `${this.dir}/f${String(i + 1).padStart(3, '0')}.webp`; }
-    load(i) {
-      if (this.frames[i]) return this.frames[i].p;
-      const img = new Image(); img.decoding = 'async';
-      const p = new Promise((res, rej) => {
-        img.onload = () => { this.loaded[i] = true; if (Math.abs(i - this.current) < 4) this.draw(this.current); res(); };
-        img.onerror = () => { if (!img.dataset.retry) { img.dataset.retry = 1; setTimeout(() => { img.src = this.src(i) + '?r=1'; }, 600); } else rej(); };
-      });
-      img.src = this.src(i);
-      this.frames[i] = { img, p };
-      return p;
+    start() { if (this.started) return; this.started = true; this.pump(); }
+    pump() {
+      if (!this.started) return;
+      while (this.active < 6 && this.queue.length) { const i = this.queue.shift(); if (!this.state[i]) this.fetch(i, false); }
+      if (!this.active && !this.queue.length && this.onIdle) { const f = this.onIdle; this.onIdle = null; f(); }
+    }
+    prioritize(i) {
+      const near = [];
+      for (let d = 0; d < 14; d++) { if (i + d < this.count) near.push(i + d); if (d && i - d >= 0) near.push(i - d); }
+      this.queue = near.filter(k => !this.state[k]).concat(this.queue);
+      this.start(); this.pump();
+    }
+    fetch(i, retry) {
+      this.state[i] = 1; this.active++;
+      const img = new Image();
+      img.src = this.src(i) + (retry ? '?r=1' : '');
+      img.decode()
+        .then(() => (window.createImageBitmap ? createImageBitmap(img) : img))
+        .then(b => { this.bmp[i] = b; this.state[i] = 2; if (Math.abs(i - this.pos) < 16) this.shown = -1; })
+        .catch(() => { this.state[i] = 0; if (!retry) setTimeout(() => { if (!this.state[i]) this.fetch(i, true); }, 700); })
+        .finally(() => { this.active--; this.pump(); });
     }
     nearest(i) {
       for (let d = 0; d < this.count; d++) {
-        if (this.loaded[i - d]) return i - d;
-        if (this.loaded[i + d]) return i + d;
+        if (this.state[i - d] === 2) return i - d;
+        if (this.state[i + d] === 2) return i + d;
       }
       return -1;
     }
     resize() {
-      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const dpr = Math.min(devicePixelRatio || 1, isPhone ? 1.5 : 2);
       const r = this.c.getBoundingClientRect();
-      this.c.width = Math.round(r.width * dpr); this.c.height = Math.round(r.height * dpr);
-      this.draw(this.current);
+      const w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
+      if (!w || !h || (w === this.w && Math.abs(h - this.h) < 2)) return; // phone toolbar show/hide: keep the canvas
+      this.w = this.c.width = w; this.h = this.c.height = h; this.shown = -1;
     }
-    draw(i) {
-      this.current = i;
-      const n = this.nearest(i); if (n < 0) return;
-      const img = this.frames[n].img, cw = this.c.width, ch = this.c.height;
-      const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
-      const w = img.naturalWidth * s, h = img.naturalHeight * s;
-      this.ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+    progress(p) {
+      const t = Math.min(this.count - 1, Math.max(0, p * (this.count - 1)));
+      if (Math.abs(t - this.target) > 18 || (!this.started && t > 0)) this.prioritize(Math.round(t));
+      this.target = t;
+      if (reduce) this.pos = t;
     }
-    progress(p) { this.draw(Math.min(this.count - 1, Math.max(0, Math.round(p * (this.count - 1))))); }
+    tick() {
+      requestAnimationFrame(this.tick);
+      const d = this.target - this.pos;
+      this.pos = Math.abs(d) < 0.4 ? this.target : this.pos + d * 0.32;
+      const n = this.nearest(Math.round(this.pos));
+      if (n < 0 || n === this.shown) return;
+      const b = this.bmp[n], cw = this.w, ch = this.h;
+      const s = Math.max(cw / b.width, ch / b.height), dw = b.width * s, dh = b.height * s;
+      this.ctx.drawImage(b, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+      this.shown = n;
+    }
   }
 
   const heroSeq = new Sequence($('#heroCanvas'), 'media/hero', 150);
-  const pourSeq = new Sequence($('#pourCanvas'), 'media/pour', 180);
+  const pourSeq = new Sequence($('#pourCanvas'), 'media/pour', 180, { deferred: true });
+  heroSeq.onIdle = () => pourSeq.start(); // the brewing frames load after the hero, unless the visitor gets there first
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { pourSeq.start(); io.disconnect(); } }, { rootMargin: '150% 0px' });
+    io.observe($('#pour'));
+  } else pourSeq.start();
 
   /* ---------- roast profile: one data set for the hero readout and the chart ---------- */
   const PROFILE = [[0, 24], [60, 80], [150, 118], [270, 150], [400, 178], [520, 196], [630, 211]]; // [seconds, °C]

@@ -424,3 +424,19 @@ html.lock .toast{top:calc(84px + env(safe-area-inset-top,0px))}
   .chapter p{font-size:15px}
   .curve,.lots,.brew,.sub{padding-block:72px;min-height:0}
 }
+
+/* ---------- phone review, Dec 2026 ---------- */
+.calc-live{display:none}
+@media (max-width:560px){
+  /* less scrolling through the roast film before the page moves on */
+  .hero{height:165vh}
+  .pour{height:175vh}
+  .calc-live{display:block;margin:0;padding:10px 12px;border-radius:10px;background:var(--porcelain);border:1px solid var(--line);font:13px/1.4 var(--mono);color:var(--muted)}
+  .calc-live b{font:800 17px var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+  .curve,.lots,.brew,.sub{padding-block:72px}
+}
+@media (orientation:landscape) and (max-height:520px){
+  .hero{height:170vh}
+  #curveSvg{max-height:62vh;width:auto;max-width:100%;margin-inline:auto;display:block}
+  .lot img{max-height:46vh;object-fit:cover}
+}

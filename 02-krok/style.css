@@ -369,3 +369,26 @@ html.lock{overflow:hidden}
 .loader em{white-space:nowrap}
 @media (max-width:560px){ .loader{top:30%} }
 @media (orientation:landscape) and (max-height:520px){ .loader{left:auto;right:4%;top:50%;transform:translateY(-50%)} }
+
+/* ---------- phone review, Dec 2026 ---------- */
+/* Shop: the shoe stays on screen while you pick a colour and a size. */
+@media (max-width:1000px){
+  .shop-grid{align-items:start}
+  .stage{position:sticky;top:calc(64px + env(safe-area-inset-top,0px));z-index:2;aspect-ratio:auto;height:clamp(240px,42svh,460px);box-shadow:0 -10px 0 0 var(--paper),0 14px 24px -18px rgba(0,0,0,.35)}
+  .buy{position:relative;z-index:1}
+}
+@media (max-width:560px){
+  .spin{height:200vh}
+  .step{height:190vh}
+  .stage{top:calc(68px + env(safe-area-inset-top,0px));border-radius:18px}
+  .shop{padding-top:72px}
+}
+@media (orientation:landscape) and (max-height:520px){
+  .spin{height:200vh}
+  .shop-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+  .stage{top:64px;height:calc(100svh - 80px);border-radius:16px}
+}
+.sm-only{display:none}
+@media (max-width:560px){.lg-only{display:none}.sm-only{display:inline}}
+/* the footer word fits the page width instead of running off the right edge */
+.foot-word{font-size:calc((min(100vw,1360px) - var(--gut) - var(--gutr)) / 3.8)}

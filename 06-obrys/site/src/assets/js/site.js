@@ -64,8 +64,19 @@
         en.target.classList.add(en.target.classList.contains("plan") ? "is-drawn" : "is-in");
         io.unobserve(en.target);
       });
-    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.05 });
+    }, { rootMargin: "0px 0px 8% 0px", threshold: 0.01 });
     items.concat(plans).forEach(function (el) { io.observe(el); });
+
+    // Start downloading lazy photos about two screens before they arrive,
+    // so a fast scroll on mobile data does not land on empty grey boxes.
+    var early = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.loading = "eager";
+        early.unobserve(en.target);
+      });
+    }, { rootMargin: "200% 0px 200% 0px" });
+    $$("img[loading=lazy]").forEach(function (img) { early.observe(img); });
   }
 
   /* Selected work: a sideways rail. Mouse users can grab and throw it; touch

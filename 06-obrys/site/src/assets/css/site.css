@@ -554,3 +554,18 @@ a.index__row:hover::before, a.index__row:focus-visible::before { transform: scal
   .ct { min-height: auto; }
 }
 @media (hover: none) { kbd { display: none; } }
+
+/* ---------- phone review, Dec 2026 ---------- */
+@media (max-width: 759px) {
+  .rail { scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); }
+  .card { scroll-snap-align: start; }
+  /* photos reveal faster on a phone so nothing sits as an empty box */
+  .js [data-reveal] img { transition: clip-path 0.7s var(--ease), transform 1s var(--ease); }
+  .people__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .people__list b { font-size: 16px; }
+  .people__list span { font-size: 13px; }
+  .step__img { aspect-ratio: 16 / 10; }
+  .top__nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 6px; }
+  .chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chips span { height: 100%; }
+}

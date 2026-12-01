@@ -10,7 +10,24 @@ const LINKS = [
 
 export default function Header() {
   const [active, setActive] = useState('');
+  const [tucked, setTucked] = useState(false);
   const navRef = useRef(null);
+
+  // On phones and tablets the two-row masthead slides away while you read down
+  // and comes back as soon as you scroll up.
+  useEffect(() => {
+    const mq = matchMedia('(max-width: 1020px)');
+    let last = scrollY;
+    const on = () => {
+      const y = scrollY, d = y - last;
+      if (!mq.matches || y < 160) setTucked(false);
+      else if (d > 6) setTucked(true);
+      else if (d < -6) setTucked(false);
+      if (Math.abs(d) > 6) last = y;
+    };
+    addEventListener('scroll', on, { passive: true });
+    return () => removeEventListener('scroll', on);
+  }, []);
 
   // On narrow screens the links are a sideways row: keep the current one in view.
   useEffect(() => {
@@ -35,7 +52,7 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="masthead">
+    <header className={`masthead${tucked ? ' is-tucked' : ''}`} onFocus={() => setTucked(false)}>
       <div className="masthead__row">
         <a className="wordmark" href="#top" aria-label="Ledgerly, back to top">Ledger<em>ly</em></a>
         <nav className="masthead__nav" ref={navRef} aria-label="Sections">

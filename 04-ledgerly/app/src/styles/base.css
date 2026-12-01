@@ -127,3 +127,8 @@ p { margin: 0; text-wrap: pretty; }
 }
 .colophon__mark em { color: #7fc29b; }
 @media (max-width: 700px) { .colophon__cols { grid-template-columns: 1fr; gap: 20px; } }
+
+/* Phone review, Dec 2026: the masthead tucks away while reading down. */
+.masthead { transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.masthead.is-tucked { transform: translateY(calc(-100% - 2px)); }
+@media (prefers-reduced-motion: reduce) { .masthead { transition: none; } }

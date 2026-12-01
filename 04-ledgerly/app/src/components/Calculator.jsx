@@ -33,6 +33,8 @@ export default function Calculator() {
         </label>
         <input id={`${id}-inc`} aria-valuetext={`${eur(income, 0)} a month`} type="range" min="500" max="15000" step="250" value={income} onChange={e => setIncome(+e.target.value)} style={{ '--fill': `${((income - 500) / 14500) * 100}%` }} />
 
+        <p className="receipt__live" aria-hidden="true">You keep <b>{eur(shown, 0)}</b> a year</p>
+
         <fieldset className="receipt__plans">
           <legend>Ledgerly plan</legend>
           {PLANS.filter(p => p.id !== 'studio').map(p => (

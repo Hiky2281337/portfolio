@@ -201,7 +201,7 @@ textarea{resize:vertical}
 .err{color:#ff9a9a;font-size:13px;font-style:normal}
 .check{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px;color:var(--muted)}
 .check b{display:block;color:var(--ink);font-weight:600}
-.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:none}
+.check input{width:24px;height:24px;margin-top:2px;accent-color:var(--accent);flex:none}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:24px}
 .field-wide{grid-column:1 / -1}
 .row-btns{display:flex;gap:12px;justify-content:space-between}
@@ -382,4 +382,33 @@ textarea{resize:vertical}
 }
 @media (orientation:landscape) and (max-height:520px){
   .links a{padding:10px 0;font-size:17px}
+}
+
+/* ---------- phone review, Dec 2026 ---------- */
+@media (max-width:767px){
+  /* the "what you get" list sits on its own dark panel, never on the bright Earth */
+  .hero-two{left:0;right:0;bottom:0;padding:44px var(--pad) max(26px,env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(5,7,10,.97) 0%,rgba(5,7,10,.94) 78%,rgba(5,7,10,0) 100%)}
+  /* orbits: heading, then the globe, then the orbit buttons right under it */
+  .orbits{align-content:start;gap:0}
+  .orbit-panel{display:contents}
+  .orbit-panel .eyebrow{order:1}
+  .orbit-panel h2{order:2;margin:8px 0 4px}
+  .orbit-view{order:3;height:42svh;min-height:240px}
+  .tabs{order:4;margin:0 0 14px}
+  .orbit-info{order:5}
+  .orbit-panel .btn{order:6;margin-top:4px}
+  /* manifest filters: one swipeable row */
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);scrollbar-width:none;scroll-padding-inline:var(--pad)}
+  .chips::-webkit-scrollbar{display:none}
+  .chips button{flex:none}
+}
+/* short landscape: the booking bar is one slim line */
+@media (orientation:landscape) and (max-height:520px){
+  .cfg-foot{grid-template-columns:1fr auto;align-items:center;padding-block:8px}
+  .cfg-foot .btn{min-height:44px}
+}
+@media (max-width:767px){
+  .tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none}
 }

@@ -236,3 +236,36 @@ main > section { max-width: var(--max); margin: 0 auto; padding: clamp(72px, 10v
   .hl { animation: none; background-size: 100% 62%; }
   .hero__copy > *, .hero__demo, .qa__answer { animation: none; }
 }
+
+/* ---------- phone review, Dec 2026 ---------- */
+/* Calculator: the yearly figure sits right under the slider on small screens. */
+.receipt__live { display: none; }
+@media (max-width: 760px) {
+  .receipt__live { display: flex; justify-content: space-between; align-items: baseline; margin: 10px 0 4px; padding: 10px 12px; background: color-mix(in srgb, var(--hl) 30%, transparent); border-radius: 4px; font-weight: 650; font-size: 14px; }
+  .receipt__live b { font: 400 30px/1 var(--serif); color: var(--green); font-variant-numeric: tabular-nums; margin-left: auto; margin-right: 6px; }
+}
+/* Pricing: three stacked cards on phones instead of a sideways table. */
+.plan-cards { display: none; }
+@media (max-width: 700px) {
+  .table-scroll { display: none; }
+  .plan-cards { display: grid; gap: 14px; list-style: none; margin: 0; padding: 0; }
+  .plan-card { border: 1px solid var(--ink); border-radius: 4px; background: var(--sheet); padding: 18px 18px 20px; }
+  .plan-card.is-pick { background: color-mix(in srgb, var(--hl) 22%, var(--sheet)); box-shadow: 0 4px 0 var(--ink); }
+  .plan-card__top { padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+  .plan-card h3 { margin: 0; }
+  .plan-card dl { margin: 6px 0 16px; }
+  .plan-card dl div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid #e8e0cc; font-size: 14px; }
+  .plan-card dt { color: var(--ink-2); }
+  .plan-card dd { margin: 0; text-align: right; font-weight: 600; }
+  .plan-card .is-off { color: var(--ink-3); }
+  .plan-card .is-off dt { color: var(--ink-3); }
+}
+/* People: a strip you swipe yourself, no auto-scroll on phones. */
+@media (max-width: 700px) {
+  .people__head .btn { display: none; }
+  .marquee { overflow-x: auto; mask-image: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut); scrollbar-width: none; }
+  .marquee::-webkit-scrollbar { display: none; }
+  .marquee__track { animation: none; padding-inline: var(--gut); gap: 14px; }
+  .marquee__track > [aria-hidden] { display: none; }
+  .person { width: min(82vw, 320px); scroll-snap-align: start; }
+}

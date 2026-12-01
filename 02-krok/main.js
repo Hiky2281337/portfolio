@@ -543,12 +543,15 @@ class Sequence {
 const stepSeq = new Sequence($('#stepCanvas'), 'media/step', 150);
 new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { stepSeq.start(); io.disconnect(); } }, { rootMargin: '200% 0px' }).observe($('#step'));
 const stats = $$('#stats li'), stepBar = $('#stepBar');
+const smallMQ = matchMedia('(max-width: 900px)');
 function stepUpdate(p) {
   stepSeq.progress(p);
   stepBar.style.width = (p * 100).toFixed(2) + '%';
-  stats.forEach(li => {
-    const on = p >= +li.dataset.at;
-    if (!on && li.classList.contains('on') && p < +li.dataset.at - 0.04) {
+  stats.forEach((li, k) => {
+    // On phones the copy sits over the frames, so the figures fill in almost at once.
+    const at = smallMQ.matches ? 0.02 + 0.05 * k : +li.dataset.at;
+    const on = p >= at;
+    if (!on && li.classList.contains('on') && p < at - 0.04) {
       li.classList.remove('on'); li.querySelectorAll('[data-to]').forEach(sp => { if (hasGsap) gsap.killTweensOf(sp); sp.textContent = '0'; });
       return;
     }

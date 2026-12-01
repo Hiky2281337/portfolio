@@ -31,6 +31,30 @@ export default function Pricing({ onChoose }) {
           <button type="button" aria-pressed={yearly} onClick={() => setYearly(true)}>Yearly <small>2 months free</small></button>
         </div>
       </div>
+      <ul className="plan-cards">
+        {PLANS.map((p, k) => (
+          <li key={p.id} className={`plan-card${p.id === 'pro' ? ' is-pick' : ''}`}>
+            <div className="plan-card__top">
+              <h3 className="compare__name">{p.name}</h3>
+              <span className="compare__price">
+                {eur(yearly ? p.year : p.month, 0)}<small>{p.month ? (yearly ? ' / year' : ' / month') : ' forever'}</small>
+              </span>
+              <span className="compare__note">{p.note}</span>
+            </div>
+            <dl>
+              {ROWS.map(([label, ...vals]) => (
+                <div key={label} className={vals[k] === false ? 'is-off' : undefined}>
+                  <dt>{label}</dt>
+                  <dd>{cell(vals[k])}</dd>
+                </div>
+              ))}
+            </dl>
+            <button type="button" className={`btn ${p.id === 'pro' ? 'btn--green' : 'btn--line'} btn--wide`} onClick={() => choose(p.id)}>
+              Choose {p.name}
+            </button>
+          </li>
+        ))}
+      </ul>
       <div className="table-scroll" role="region" tabIndex={0} aria-label="Plan comparison, scrolls sideways on small screens">
         <table className="compare">
           <thead>

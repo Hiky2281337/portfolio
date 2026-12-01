@@ -73,6 +73,20 @@ export default function Demo() {
   const [state, dispatch] = useReducer(reducer, undefined, load);
   const tabRefs = useRef({});
   const panelRef = useRef(null);
+  const appRef = useRef(null);
+
+  // On a phone the card gets shorter after an action and its balances end up above the
+  // screen. Bring the top of the card back under the header so the change is visible.
+  const reveal = () => {
+    const el = appRef.current;
+    if (!el || !matchMedia('(max-width: 760px)').matches) return;
+    const head = document.querySelector('.masthead')?.offsetHeight || 0;
+    const top = el.getBoundingClientRect().top;
+    if (top < head + 8 || top > innerHeight * 0.5) {
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      scrollTo({ top: scrollY + top - head - 12, behavior: reduce ? 'auto' : 'smooth' });
+    }
+  };
   const uid = useId();
 
   useEffect(() => {
@@ -105,7 +119,7 @@ export default function Demo() {
   const unpaid = state.invoices.filter(i => i.status === 'sent').length;
 
   return (
-    <div className="app" aria-label="Ledgerly demo account">
+    <div className="app" ref={appRef} aria-label="Ledgerly demo account">
       <div className="app__top">
         <div className="app__acct">
           <span className="app__avatar" aria-hidden="true">OK</span>
@@ -140,8 +154,8 @@ export default function Demo() {
       </div>
 
       <div className="app__panel" ref={panelRef} tabIndex={0} role="tabpanel" id={`${uid}-panel`} aria-labelledby={`${uid}-tab-${state.tab}`}>
-        {state.tab === 'invoice' && <InvoiceForm nextNo={state.nextNo} onSend={invoice => { go({ type: 'send', invoice }); panelRef.current?.focus({ preventScroll: true }); }} />}
-        {state.tab === 'ledger' && <Ledger state={state} onPay={id => dispatch({ type: 'pay', id })} onNew={() => go({ type: 'tab', tab: 'invoice' })} />}
+        {state.tab === 'invoice' && <InvoiceForm nextNo={state.nextNo} onSend={invoice => { go({ type: 'send', invoice }); panelRef.current?.focus({ preventScroll: true }); reveal(); }} />}
+        {state.tab === 'ledger' && <Ledger state={state} onPay={id => { dispatch({ type: 'pay', id }); reveal(); }} onNew={() => go({ type: 'tab', tab: 'invoice' })} />}
         {state.tab === 'pot' && <TaxPot state={state} />}
       </div>
 

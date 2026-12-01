@@ -186,6 +186,8 @@
       gsap.from('.hero-title .line>span', { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.09, delay: 0.15 });
       gsap.from('.hero-sub, .hero-cta, .readout div, .hero-copy .eyebrow', { opacity: 0, y: 18, duration: 0.9, ease: 'power3.out', stagger: 0.06, delay: 0.55 });
       gsap.to('.hero-copy', { yPercent: -18, opacity: 0, ease: 'none', scrollTrigger: { trigger: '#hero', start: '62% bottom', end: 'bottom bottom', scrub: true } });
+      // the small label goes first, so it never slides under the readout
+      gsap.to('.hero-copy .eyebrow', { opacity: 0, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: '22% top', scrub: true } });
     }
 
     /* chart draws itself on scroll */
@@ -427,6 +429,8 @@
     tw('coffee', coffee, ' g'); tw('water', esp ? 36 * cups : water, esp ? ' g' : ' ml');
     out.temp.textContent = m.temp + '°C'; out.grind.textContent = m.grind; out.time.textContent = mmss(time);
     out.ratio.textContent = '1:' + m.ratio;
+    // Phones: the full result grid is below the fold, so repeat the key numbers under the slider.
+    $('#calcLive').innerHTML = `<b>${coffee} g</b> coffee · <b>${esp ? 36 * cups + ' g' : water + ' ml'}</b> ${esp ? 'out' : 'water'} · <b>${mmss(time)}</b>`;
   }
   mf.addEventListener('change', calc); cupsIn.addEventListener('input', calc); calc();
 

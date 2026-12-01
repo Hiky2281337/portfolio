@@ -1,0 +1,194 @@
+:root {
+  --bg: #0b0b0b;
+  --bg-2: #161615;
+  --ink: #f2f0e9;
+  --dim: #a3a199;
+  --line: rgba(242, 240, 233, 0.18);
+  --lime: #d4ff3a;
+  --on-lime: #0b0b0b;
+  --display: 'Unbounded Variable', 'Unbounded', system-ui, sans-serif;
+  --mono: 'Martian Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --pad: clamp(16px, 4vw, 56px);
+  --head: 56px;
+  --bar: 0px;
+  --np: 64px;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--head);
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 14px/1.65 var(--mono);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  padding-bottom: var(--bar);
+  transition: padding-bottom 0.25s ease;
+}
+
+body.has-bar {
+  --bar: calc(var(--np) + env(safe-area-inset-bottom));
+}
+
+/* Phones held sideways have about 390px of height: slimmer header and player bar. */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --head: 48px;
+    --np: 52px;
+  }
+}
+
+img,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--on-lime);
+}
+
+.wrap {
+  padding-inline: var(--pad);
+  max-width: 1600px;
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.label {
+  font: 400 11px/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* Each section opens with a heavy rule and a numbered label row. */
+.sec {
+  border-top: 2px solid var(--ink);
+  padding-block: clamp(20px, 3vw, 32px) clamp(64px, 9vw, 128px);
+}
+
+.sec__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(20px, 3vw, 40px);
+}
+
+.h2 {
+  font: 800 clamp(48px, 12vw, 176px) / 0.86 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+
+.lede {
+  max-width: 46ch;
+  margin: 20px 0 0;
+  color: var(--dim);
+  font-size: 14px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  font: 600 12px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  white-space: nowrap;
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.14s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.btn--lime {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--on-lime);
+}
+
+@media (hover: hover) {
+  .btn:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .btn--lime:hover {
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+}
+
+.btn:active {
+  transform: translate(0, 0);
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

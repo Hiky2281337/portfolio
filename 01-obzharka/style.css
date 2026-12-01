@@ -376,3 +376,51 @@ html.lock .toast{bottom:auto;top:max(20px,env(safe-area-inset-top,0px))}
   .plan span{flex-direction:column;align-items:flex-start;gap:4px}
   .plan small{white-space:nowrap}
 }
+
+/* ---------- mobile QA round ---------- */
+/* poster behind each canvas until its first frame is ready */
+#heroCanvas{background:#14100c url(media/hero/f001.webp) center/cover no-repeat}
+#pourCanvas{background:#14100c url(media/pour/f001.webp) center/cover no-repeat}
+@media (max-width:767px) and (orientation:portrait){
+  #heroCanvas{background-image:url(media/hero-m/f001.webp)}
+  #pourCanvas{background-image:url(media/pour-m/f001.webp)}
+}
+.hero-copy .eyebrow,.hero-sub{text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.hero-copy .eyebrow{background:rgba(20,16,12,.45);align-self:flex-start;padding:6px 10px;border-radius:8px}
+.readout .k,.roast-l{font-size:12px}
+.logo{min-height:44px}
+.cups input{height:40px}
+html.lock .toast{top:calc(84px + env(safe-area-inset-top,0px))}
+/* touch screens: no sticky hover colours after a tap */
+@media (hover:none){
+  .btn-solid:hover{background:var(--amber)}
+  .btn-ghost:hover{background:transparent;border-color:rgba(244,241,234,.45)}
+  .btn-line:hover{border-color:var(--line)}
+  .add:hover{background:var(--ink)}
+  .add.is-added:hover{background:#4f6b2f}
+  .qty button:hover{background:transparent}
+  .cart-btn:hover{border-color:rgba(244,241,234,.3)}
+  .sizes button:hover{border-color:var(--line)}
+  .sizes button[aria-pressed="true"]:hover{border-color:var(--ink)}
+  .links a:hover::after{transform:scaleX(0)}
+}
+@media (max-width:900px){
+  .curve{min-height:0}
+}
+/* landscape phones: short screens get a compact hero */
+@media (orientation:landscape) and (max-height:520px){
+  .nav-row{height:56px}
+  .readout{top:62px;justify-content:flex-end;gap:18px}
+  .readout b{font-size:15px}
+  .readout .k{font-size:11px}
+  .hero-copy{bottom:18px;gap:10px;max-width:62%;margin-left:0}
+  .hero-title{font-size:clamp(28px,9.5vh,44px);line-height:.95}
+  .hero-sub{display:none}
+  .hero-cta .btn{min-height:42px;padding:0 16px;font-size:14px}
+  .hero-copy .eyebrow{font-size:11px}
+  .scroll-hint{display:none}
+  .chapters{align-items:flex-end;padding-bottom:40px}
+  .chapter h3{font-size:clamp(32px,11vh,52px)}
+  .chapter p{font-size:15px}
+  .curve,.lots,.brew,.sub{padding-block:72px;min-height:0}
+}

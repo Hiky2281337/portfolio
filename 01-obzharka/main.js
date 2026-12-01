@@ -17,7 +17,11 @@
       requestAnimationFrame(loop);
     }
   }
-  const goTo = el => lenis ? lenis.scrollTo(el, { offset: 0 }) : el.scrollIntoView();
+  const goTo = el => {
+    lenis ? lenis.scrollTo(el, { offset: 0 }) : el.scrollIntoView();
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+    el.focus({ preventScroll: true });
+  };
 
   /* ---------- nav: solid background, mobile menu ---------- */
   const nav = $('#nav'), menuBtn = $('#menuBtn');
@@ -49,19 +53,30 @@
      Phones get portrait crops (a third of the bytes, nothing to scale). Every frame is decoded
      into a bitmap before use, so scrubbing only blits ready images, and the shown frame eases
      toward the scroll position on each animation frame instead of jumping. */
-  const isPhone = matchMedia('(max-width: 767px) and (orientation: portrait)').matches;
+  const phoneMQ = matchMedia('(max-width: 767px) and (orientation: portrait)');
   class Sequence {
     constructor(canvas, dir, count, { deferred = false } = {}) {
-      this.c = canvas; this.ctx = canvas.getContext('2d', { alpha: false });
-      this.count = count; this.dir = isPhone ? dir + '-m' : dir;
+      this.c = canvas; this.ctx = canvas.getContext('2d');
+      this.count = count; this.base = dir; this.dir = phoneMQ.matches ? dir + '-m' : dir; this.gen = 0;
       this.bmp = new Array(count); this.state = new Uint8Array(count); // 0 idle, 1 loading, 2 ready
       this.target = 0; this.pos = 0; this.shown = -1; this.w = 0; this.h = 0;
       this.active = 0; this.started = false; this.onIdle = null;
       this.queue = [0];
       for (const stepN of [8, 4, 2, 1]) for (let i = 0; i < count; i += stepN) this.queue.push(i);
       this.resize(); addEventListener('resize', () => this.resize());
+      if ('ResizeObserver' in window) new ResizeObserver(() => this.resize()).observe(canvas);
+      // rotating the phone swaps between the portrait and the wide frame sets
+      phoneMQ.addEventListener('change', () => this.switchSet());
       this.tick = this.tick.bind(this); requestAnimationFrame(this.tick);
       if (!deferred) this.start();
+    }
+    switchSet() {
+      const dir = phoneMQ.matches ? this.base + '-m' : this.base;
+      if (dir === this.dir) return;
+      this.dir = dir; this.gen++;
+      this.bmp = new Array(this.count); this.state = new Uint8Array(this.count); this.shown = -1; this.active = 0;
+      this.queue = [0]; for (const n of [8, 4, 2, 1]) for (let i = 0; i < this.count; i += n) this.queue.push(i);
+      if (this.started) this.prioritize(Math.round(this.target));
     }
     src(i) { return `${this.dir}/f${String(i + 1).padStart(3, '0')}.webp`; }
     start() { if (this.started) return; this.started = true; this.pump(); }
@@ -78,13 +93,13 @@
     }
     fetch(i, retry) {
       this.state[i] = 1; this.active++;
-      const img = new Image();
+      const gen = this.gen, img = new Image();
       img.src = this.src(i) + (retry ? '?r=1' : '');
       img.decode()
         .then(() => (window.createImageBitmap ? createImageBitmap(img) : img))
-        .then(b => { this.bmp[i] = b; this.state[i] = 2; if (Math.abs(i - this.pos) < 16) this.shown = -1; })
-        .catch(() => { this.state[i] = 0; if (!retry) setTimeout(() => { if (!this.state[i]) this.fetch(i, true); }, 700); })
-        .finally(() => { this.active--; this.pump(); });
+        .then(b => { if (gen !== this.gen) return; this.bmp[i] = b; this.state[i] = 2; if (Math.abs(i - this.pos) < 16) this.shown = -1; })
+        .catch(() => { if (gen !== this.gen) return; this.state[i] = 0; if (!retry) setTimeout(() => { if (gen === this.gen && !this.state[i]) this.fetch(i, true); }, 700); })
+        .finally(() => { if (gen !== this.gen) return; this.active--; this.pump(); });
     }
     nearest(i) {
       for (let d = 0; d < this.count; d++) {
@@ -94,7 +109,7 @@
       return -1;
     }
     resize() {
-      const dpr = Math.min(devicePixelRatio || 1, isPhone ? 1.5 : 2);
+      const dpr = Math.min(devicePixelRatio || 1, phoneMQ.matches ? 1.5 : 2);
       const r = this.c.getBoundingClientRect();
       const w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
       if (!w || !h || (w === this.w && Math.abs(h - this.h) < 2)) return; // phone toolbar show/hide: keep the canvas
@@ -435,4 +450,11 @@
     note.innerHTML = `<b>You're subscribed.</b> A fresh lot ${plan}, first bag ships next Wednesday. <span>Portfolio demo: nothing is actually sent.</span>`;
     em.value = '';
   });
+  /* ---------- keep scroll triggers in step with late layout changes (web fonts, images) ---------- */
+  if (hasGsap) {
+    let rT;
+    const refresh = () => { clearTimeout(rT); rT = setTimeout(() => ScrollTrigger.refresh(), 120); };
+    document.fonts && document.fonts.ready.then(refresh);
+    if ('ResizeObserver' in window) { let lastH = 0; new ResizeObserver(() => { const h = document.body.scrollHeight; if (Math.abs(h - lastH) > 2) { lastH = h; refresh(); } }).observe(document.body); }
+  }
 })();

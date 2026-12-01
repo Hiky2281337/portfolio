@@ -2,6 +2,11 @@ import * as d3 from 'd3';
 import { LAYOUTS } from './layouts.js';
 import { createDotChart } from './chart.js';
 import { mountExplorer } from './explorer.js';
+import { mountInline } from './inline.js';
+
+// Must match the phone-portrait media query in story.css.
+const phoneMQ = matchMedia('(max-width: 759px) and (orientation: portrait), (max-width: 520px)');
+const isPhone = () => phoneMQ.matches;
 
 const tip = document.getElementById('tip');
 
@@ -41,7 +46,8 @@ function mountStory(data) {
   const numbersBtn = document.getElementById('numbers-btn');
   document.getElementById('step-total').textContent = steps.length;
 
-  let active = -1;
+  // active: the step the reader is on. shown: the step drawn in the pinned chart (wide screens only).
+  let active = -1, shown = -1;
   const layoutFor = k => LAYOUTS[steps[k].dataset.layout](data, chart.box);
 
   function render(k, animate) {
@@ -53,8 +59,9 @@ function mountStory(data) {
   }
 
   function setActive(k, animate = true) {
-    if (k === active) return;
     active = k;
+    if (isPhone() || k === shown) return;
+    shown = k;
     steps.forEach((s, i) => s.classList.toggle('is-active', i === k));
     tip.hidden = true;
     render(k, animate);
@@ -62,8 +69,7 @@ function mountStory(data) {
 
   // The step whose top has crossed the trigger line is the current one.
   function pickStep(animate = true) {
-    const phone = innerWidth < 760 && innerHeight > innerWidth;
-    const line = innerHeight * (phone ? 0.78 : 0.55);
+    const line = innerHeight * (isPhone() ? 0.5 : 0.55);
     let k = 0;
     steps.forEach((s, i) => { if (s.getBoundingClientRect().top < line) k = i; });
     setActive(k, animate);
@@ -80,7 +86,7 @@ function mountStory(data) {
     const b = chart.size();
     if (b.w === lastW && Math.abs(b.h - lastH) < 2) return;
     lastW = b.w; lastH = b.h;
-    if (active >= 0) render(active, false);
+    if (shown >= 0 && !isPhone()) render(shown, false);
   });
   ro.observe(svg);
 
@@ -94,8 +100,7 @@ function mountStory(data) {
     if (k < 0 || story.bottom < 0 || story.top > innerHeight) return;
     clearTimeout(anchorTimer);
     anchorTimer = setTimeout(() => {
-      const phone = innerWidth < 760 && innerHeight > innerWidth;
-      const top = steps[k].getBoundingClientRect().top + scrollY - innerHeight * (phone ? 0.62 : 0.3);
+      const top = steps[k].getBoundingClientRect().top + scrollY - innerHeight * (isPhone() ? 0.08 : 0.3);
       scrollTo({ top: Math.max(0, top), behavior: 'auto' });
     }, 120);
   });
@@ -107,9 +112,16 @@ function mountStory(data) {
     numbersBtn.textContent = open ? 'Hide numbers' : 'Show numbers';
   });
 
+  // Switching between the pinned chart and the phone article (rotation) redraws the pinned one.
+  phoneMQ.addEventListener('change', () => {
+    shown = -1;
+    if (!isPhone()) requestAnimationFrame(() => { chart.size(); pickStep(false); });
+  });
+
   chart.size();
   lastW = chart.box.w; lastH = chart.box.h;
   pickStep(false);
+  mountInline(data, steps, { showTip, isPhone });
 }
 
 (async function start() {

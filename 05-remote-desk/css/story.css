@@ -156,27 +156,50 @@ h1 { margin: 0; font: 500 clamp(36px, 3.7vw, 54px)/1.05 var(--serif); letter-spa
   .method__cols { grid-template-columns: minmax(0, 1fr); gap: 18px; }
 }
 
-/* Phone portrait: chart pinned on top, text cards pass underneath */
+/* Phone portrait: an ordinary article. Each step has its own chart under the text
+   (built by js/inline.js); the pinned chart is not used. */
+.inline-fig { display: none; }
 @media (max-width: 759px) and (orientation: portrait), (max-width: 520px) {
   body { font-size: 18px; }
   .mast { grid-template-columns: 1fr; text-align: center; gap: 6px; padding-top: 14px; }
   .mast__date, .mast__issue { text-align: center; font-size: 12px; }
   .mast__date { order: 2; } .mast__issue { order: 3; } .mast__name { font-size: 26px; }
-  .scrolly { display: block; padding: 0 16px; }
-  .figure { position: sticky; top: 0; z-index: 2; height: 60svh; padding: 14px 0 34px; background: linear-gradient(var(--bg) 88%, rgba(20, 22, 27, 0)); }
-  .figure__count { bottom: -24px; }
-  .figure__numbers { bottom: -30px; }
-  .numbers { bottom: 0; max-height: 100%; }
-  .steps { padding: 4svh 0 30svh; position: relative; z-index: 1; }
-  .step { min-height: 70svh; opacity: 1; padding: 0; }
-  .step > * { position: relative; }
-  .step:not(.step--intro) { padding: 18px 18px 20px; background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; min-height: 0; margin: 0 0 62svh; }
-  .step--intro { min-height: 0; margin-bottom: 40svh; }
-  .step--last { margin-bottom: 20svh !important; }
+  .scrolly { display: block; padding: 0 20px; }
+  .figure { display: none; }
+  .steps { padding: 8px 0 16px; }
+  .step { min-height: 0; opacity: 1; padding: 40px 0 44px; border-top: 1px solid var(--rule); }
+  .step--intro { padding-top: 28px; border-top: 0; }
+  .step--last { min-height: 0; }
   h1 { font-size: 34px; }
   .step .dek { font-size: 18px; }
-  .step h2 { font-size: 25px; }
-  .step p { font-size: 17px; }
+  .step h2 { font-size: 26px; }
+  .step p { font-size: 17.5px; }
+
+  .inline-fig { display: block; margin: 26px 0 0; }
+  .inline-fig .chart { height: var(--h, 340px); }
+  .inline-fig[data-layout="number"] { --h: 150px; }
+  .inline-fig[data-layout="grid"] { --h: 330px; }
+  .inline-fig[data-layout="boards"], .inline-fig[data-layout="remote"] { --h: 380px; }
+  .inline-fig[data-layout="categories"], .inline-fig[data-layout="entry"] { --h: 420px; }
+  .inline-fig[data-layout="english"] { --h: 330px; }
+  .inline-fig[data-layout="paylisted"] { --h: 330px; }
+  .inline-fig[data-layout="salary"] { --h: 470px; }
+  .inline-fig[data-layout="experience"] { --h: 340px; }
+  .inline-fig__cap { margin: 12px 0 0; font: 400 13px/1.45 var(--sans); color: var(--muted); }
+  .inline-fig__numbers { margin-top: 2px; font: 400 14px/1.35 var(--sans); }
+  .inline-fig__numbers summary {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0;
+    font: 600 13px var(--sans); color: var(--text-2); cursor: pointer; list-style: none;
+    text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px;
+  }
+  .inline-fig__numbers summary::after { content: '+'; font-weight: 400; color: var(--muted); }
+  .inline-fig__numbers[open] summary::after { content: '−'; }
+  .inline-fig__numbers summary::-webkit-details-marker { display: none; }
+  .inline-fig__numbers[open] summary { color: var(--text); }
+  .inline-fig__numbers table { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: 14px; }
+  .inline-fig__numbers th { text-align: left; font-weight: 500; color: var(--text-2); padding: 7px 8px 7px 0; border-top: 1px solid var(--rule); }
+  .inline-fig__numbers td { text-align: right; padding: 7px 0; border-top: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+
   .filters > label { min-width: 0; flex: 1 1 140px; }
   .filters select { width: 100%; }
   .toggles { flex-wrap: wrap; }

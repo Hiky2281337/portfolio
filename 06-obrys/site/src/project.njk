@@ -1,0 +1,84 @@
+---
+layout: base.njk
+pageClass: project
+pagination:
+  data: projects
+  size: 1
+  alias: p
+permalink: "/work/{{ p.slug }}/"
+eleventyComputed:
+  title: "{{ p.title }}"
+  description: "{{ p.summary }}"
+  ogImage: "{{ p.hero }}"
+  preload: "/assets/img/{{ p.hero }}-l.webp"
+---
+{% set n = pagination.pageNumber + 1 %}
+{% set next = projects | nextOf(p.slug) %}
+<article class="proj">
+  <header class="proj__head">
+    <a class="proj__back mono" href="/#work"><span aria-hidden="true">←</span> All work</a>
+    <p class="proj__no mono">Project {{ n | pad }} of {{ projects.length | pad }}</p>
+    <h1 class="proj__title">{{ p.title }}</h1>
+    <p class="proj__lede">{{ p.summary }}</p>
+    <dl class="facts">
+      <div><dt class="mono">Place</dt><dd>{{ p.place }}</dd></div>
+      <div><dt class="mono">Year</dt><dd>{{ p.year }}</dd></div>
+      <div><dt class="mono">Type</dt><dd>{{ p.type }}</dd></div>
+      <div><dt class="mono">Size</dt><dd>{{ p.area }}</dd></div>
+      <div><dt class="mono">Client</dt><dd>{{ p.client }}</dd></div>
+      <div><dt class="mono">Status</dt><dd>{% if p.status == 'On site' %}<span class="dot-live" aria-hidden="true"></span>{% endif %}{{ p.status }}</dd></div>
+    </dl>
+  </header>
+
+  <figure class="proj__hero">
+    <img src="{{ p.hero | img }}" srcset="{{ p.hero | srcset }}" sizes="100vw" width="1600" height="900" alt="{{ p.heroAlt }}" fetchpriority="high" style="view-transition-name: shot">
+  </figure>
+
+  {% for s in p.sections %}
+  <section class="prose" aria-labelledby="s{{ loop.index }}">
+    <h2 id="s{{ loop.index }}" class="prose__h mono">{{ s.h }}</h2>
+    <div class="prose__body">
+      {% for para in s.p %}<p>{{ para }}</p>{% endfor %}
+    </div>
+  </section>
+  {% if loop.first %}
+  <div class="shots">
+    {% for im in p.images %}
+    <figure class="shot shot--{{ im.layout }}" data-reveal="{% if loop.index is odd %}up{% else %}side{% endif %}">
+      <img src="{{ im.src | img('s') }}" srcset="{{ im.src | srcset }}" sizes="{% if im.layout == 'full' %}100vw{% elif im.layout == 'offset' %}(min-width: 760px) 75vw, 100vw{% else %}(min-width: 760px) 50vw, 100vw{% endif %}" width="1600" height="900" alt="{{ im.alt }}" loading="lazy">
+    </figure>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% endfor %}
+
+  <section class="numbers" aria-label="In numbers">
+    {% for f in p.figures %}
+    <p><b>{{ f[0] }}</b> <span>{{ f[1] }}</span></p>
+    {% endfor %}
+  </section>
+
+  <section class="plan" aria-labelledby="plan-h">
+    <h2 id="plan-h" class="mono plan__h">{{ p.plan.label }}, schematic</h2>
+    <svg class="plan__svg" viewBox="0 0 400 260" role="img" aria-label="Schematic plan of {{ p.title }}: {{ p.plan.label | lower }}" data-plan>
+      <path class="plan__walls" d="{{ p.plan.walls }}" pathLength="1"/>
+      <path class="plan__light" d="{{ p.plan.light }}" pathLength="1"/>
+      {% if p.plan.dash %}<path class="plan__dash" d="{{ p.plan.dash }}"/>{% endif %}
+      {% for d in p.plan.dots %}<circle class="plan__dot" cx="{{ d[0] }}" cy="{{ d[1] }}" r="3.2" style="--i: {{ loop.index }}"/>{% endfor %}
+    </svg>
+    <ul class="plan__key mono">
+      <li><i class="k k--wall"></i>Existing or main walls</li>
+      <li><i class="k k--light"></i>{% if p.slug == 'stair-house' %}Partitions and stair{% else %}Partitions{% endif %}</li>
+      {% if p.plan.dash %}<li><i class="k k--dash"></i>New work</li>{% endif %}
+      {% if p.plan.dots.length %}<li><i class="k k--dot"></i>{% if p.slug == 'garden-house' %}Trees kept{% else %}Columns{% endif %}</li>{% endif %}
+    </ul>
+  </section>
+
+  <nav class="next" aria-label="Next project">
+    <a class="next__link" href="/work/{{ next.slug }}/">
+      <span class="mono next__label">Next project</span>
+      <span class="next__title">{{ next.title }}</span>
+      <span class="next__img"><img src="{{ next.hero | img('s') }}" width="800" height="450" alt="" loading="lazy"></span>
+    </a>
+  </nav>
+</article>

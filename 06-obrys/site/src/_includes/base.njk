@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title %}{{ title }} — {% endif %}{{ site.long }}</title>
+<meta name="description" content="{{ description or 'OBRYS is an architecture studio in Lviv. Most of our work starts with a building that is already there.' }}">
+<meta name="theme-color" content="#eceae4">
+<meta property="og:title" content="{{ title or site.long }}">
+<meta property="og:description" content="{{ description or 'Architecture and retrofit studio in Lviv.' }}">
+<meta property="og:image" content="/assets/img/{{ ogImage or 'tannery-hall' }}-s.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Cpath d='M8 8h16v16H8z' fill='none' stroke='%23eceae4' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+{% if preload %}<link rel="preload" as="image" href="{{ preload }}" fetchpriority="high">{% endif %}
+<link rel="expect" href="#main-end" blocking="render">
+<script>document.documentElement.classList.add('js');</script>
+<script src="/assets/js/site.js"></script>
+</head>
+<body class="page-{{ pageClass or 'plain' }}">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="top__mark" href="/" aria-label="OBRYS, home">OBRYS</a>
+  <nav class="top__nav" aria-label="Main">
+    <a href="/#work"{% if pageClass == 'project' %} aria-current="true"{% endif %}>Work</a>
+    <a href="/studio/"{% if pageClass == 'studio' %} aria-current="page"{% endif %}>Studio</a>
+    <a href="/contact/"{% if pageClass == 'contact' %} aria-current="page"{% endif %}>Contact</a>
+  </nav>
+  <p class="top__clock"><span class="mono">Lviv</span> <time data-clock>—:—</time></p>
+</header>
+
+<main id="main">
+{{ content | safe }}
+<span id="main-end" hidden></span>
+</main>
+
+<footer class="foot">
+  {% if pageClass != 'contact' %}
+  <a class="foot__cta" href="/contact/">Start a project <span aria-hidden="true">→</span></a>
+  {% endif %}
+  <div class="foot__cols">
+    <div>
+      <p class="mono foot__label">Studio</p>
+      <p>{{ site.district }}<br>{{ site.hours }}</p>
+    </div>
+    <div>
+      <p class="mono foot__label">Write</p>
+      <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    </div>
+    <div>
+      <p class="mono foot__label">Grid</p>
+      <p><button class="link-btn" type="button" data-grid-toggle aria-pressed="false">Show the grid</button> <kbd>G</kbd></p>
+    </div>
+    <div class="foot__fine">
+      <p>OBRYS is a fictional studio. This site is a portfolio piece; projects, people and figures are made up.</p>
+      <p>Photographs: stills from Mixkit stock videos, used under the Mixkit License. Type: Schibsted Grotesk and Spline Sans Mono (SIL OFL).</p>
+    </div>
+  </div>
+</footer>
+
+<div class="grid-overlay" aria-hidden="true" hidden>{% for i in range(12) %}<span></span>{% endfor %}</div>
+</body>
+</html>

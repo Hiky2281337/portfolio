@@ -1,0 +1,80 @@
+---
+layout: base.njk
+pageClass: contact
+title: Contact
+permalink: /contact/
+description: "Tell us about the building. We reply within three working days."
+ogImage: garden-sunset
+---
+<section class="ct">
+  <div class="ct__side">
+    <p class="mono">Contact</p>
+    <h1 class="ct__title">Tell us about the building.</h1>
+    <p class="ct__lede">A few lines are enough. We reply within three working days, and the first meeting is free.</p>
+    <dl class="ct__info">
+      <div><dt class="mono">Email</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>
+      <div><dt class="mono">Studio</dt><dd>{{ site.district }}</dd></div>
+      <div><dt class="mono">Hours</dt><dd>{{ site.hours }}</dd></div>
+    </dl>
+  </div>
+
+  <form class="enq" data-enquiry novalidate>
+    <fieldset class="enq__group" aria-describedby="err-kind">
+      <legend class="mono">What kind of project?</legend>
+      <div class="chips">
+        <label><input type="radio" name="kind" value="reuse" required><span>Reuse of an old building</span></label>
+        <label><input type="radio" name="kind" value="retrofit"><span>Retrofit of a block</span></label>
+        <label><input type="radio" name="kind" value="new"><span>New building</span></label>
+        <label><input type="radio" name="kind" value="interior"><span>Interior</span></label>
+      </div>
+      <p class="enq__err" id="err-kind" hidden>Choose the kind of project.</p>
+    </fieldset>
+
+    <div class="enq__row">
+      <div class="field">
+        <label class="mono" for="f-name">Your name</label>
+        <input id="f-name" name="name" autocomplete="name" required aria-describedby="err-name">
+        <span class="enq__err" id="err-name" hidden>Write your name.</span>
+      </div>
+      <div class="field">
+        <label class="mono" for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="err-email">
+        <span class="enq__err" id="err-email" hidden></span>
+      </div>
+    </div>
+
+    <div class="enq__row">
+      <label class="field">
+        <span class="mono">Where is it? <i>optional</i></span>
+        <input name="where" placeholder="Town or district">
+      </label>
+      <label class="field">
+        <span class="mono">Rough size <i>optional</i></span>
+        <select name="size">
+          <option value="">Not sure yet</option>
+          <option>Under 150 m²</option>
+          <option>150–1,000 m²</option>
+          <option>1,000–5,000 m²</option>
+          <option>Over 5,000 m²</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="field">
+      <label class="mono" for="f-about">About the building</label>
+      <textarea id="f-about" name="about" rows="5" required aria-describedby="err-about about-count" maxlength="1200" placeholder="What is there now, and what should change?"></textarea>
+      <span class="enq__meta"><span class="enq__err" id="err-about" hidden>Tell us a little about it, at least 20 characters.</span><span class="mono enq__count" id="about-count">0 / 1200</span></span>
+    </div>
+
+    <div class="enq__end">
+      <button class="btn" type="submit">Send enquiry <span aria-hidden="true">→</span></button>
+      <p class="enq__note mono">Demo form: nothing is sent anywhere.</p>
+    </div>
+  </form>
+
+  <div class="enq-done" data-done hidden tabindex="-1">
+    <p class="mono">Received</p>
+    <h2 class="enq-done__h">Thank you, <span data-done-name></span>.</h2>
+    <p>In a real studio this would reach Nadiia, who answers enquiries. Here nothing was sent. <button type="button" class="link-btn" data-again>Write another</button></p>
+  </div>
+</section>

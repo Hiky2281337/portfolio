@@ -1,0 +1,14 @@
+{
+  "name": "OBRYS",
+  "long": "OBRYS architects",
+  "email": "studio@obrys.example",
+  "district": "Pidzamche, Lviv",
+  "hours": "Mon–Fri, 9:00–18:00",
+  "archive": [
+    { "year": "2026", "title": "School extension", "place": "Stryi", "type": "Competition", "status": "Shortlisted" },
+    { "year": "2025", "title": "Market hall roof", "place": "Drohobych", "type": "Study", "status": "Paused" },
+    { "year": "2021", "title": "Bus shelters, 14 stops", "place": "Lviv", "type": "Street furniture", "status": "Finished" },
+    { "year": "2019", "title": "Attic flats", "place": "Lychakiv, Lviv", "type": "Reuse · housing", "status": "Finished" },
+    { "year": "2017", "title": "Bakery and shop", "place": "Zhovkva", "type": "Interior", "status": "Finished" }
+  ]
+}

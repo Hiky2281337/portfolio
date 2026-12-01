@@ -1,0 +1,68 @@
+---
+layout: base.njk
+pageClass: studio
+title: Studio
+permalink: /studio/
+description: "Fourteen architects in Pidzamche, Lviv. How we work, from the first survey to the last site visit."
+ogImage: studio-table
+preload: /assets/img/studio-table-l.webp
+---
+<section class="st-intro">
+  <p class="mono st-intro__label">Studio</p>
+  <h1 class="st-intro__title">Fourteen people, one long table, a lot of tape measures.</h1>
+  <figure class="st-intro__img" data-reveal="up">
+    <img src="{{ 'studio-table' | img }}" srcset="{{ 'studio-table' | srcset }}" sizes="(min-width: 760px) 58vw, 100vw" width="1280" height="720" alt="Two architects unrolling drawings on a timber table by a sunny brick-walled window">
+  </figure>
+  <p class="st-intro__text">Olena Hrytsai and Marko Dub started OBRYS in 2014 in a rented attic in Lychakiv. We moved to an old print shop in Pidzamche in 2020. We work in Ukrainian and English and take on about six projects a year.</p>
+</section>
+
+<section class="steps" aria-labelledby="steps-h">
+  <h2 id="steps-h" class="h-section">How a project runs</h2>
+  <ol class="steps__list">
+    <li class="step">
+      <span class="step__no mono">01</span>
+      <h3 class="step__h">Survey</h3>
+      <p>We measure the building ourselves and draw it as it is, cracks included. This takes two to six weeks and you get the drawings even if we stop there.</p>
+      <figure class="step__img"><img src="{{ 'studio-plan' | img('s') }}" width="800" height="450" alt="Hands colouring a printed floor plan with pencils on a white desk" loading="lazy"></figure>
+    </li>
+    <li class="step">
+      <span class="step__no mono">02</span>
+      <h3 class="step__h">Models</h3>
+      <p>Paper and card first, at 1:200 and then 1:50. Clients understand a model faster than a drawing, and so do we.</p>
+      <figure class="step__img"><img src="{{ 'studio-models' | img('s') }}" width="800" height="450" alt="Two people folding white card models on a desk among coloured pens" loading="lazy"></figure>
+    </li>
+    <li class="step">
+      <span class="step__no mono">03</span>
+      <h3 class="step__h">Drawings</h3>
+      <p>Planning and building drawings, done in-house. One architect stays on your project from the survey to the keys.</p>
+      <figure class="step__img"><img src="{{ 'studio-model' | img('s') }}" width="800" height="450" alt="A grey model of a two-storey house on green felt beside a hand drawing a plan" loading="lazy"></figure>
+    </li>
+    <li class="step">
+      <span class="step__no mono">04</span>
+      <h3 class="step__h">On site</h3>
+      <p>We visit every week while the builders are there. Most problems on site are cheaper to fix on Tuesday than on Friday.</p>
+      <figure class="step__img"><img src="{{ 'block-site' | img('s') }}" width="800" height="450" alt="A panel block in scaffolding with cranes above it" loading="lazy"></figure>
+    </li>
+  </ol>
+</section>
+
+<section class="people" aria-labelledby="people-h">
+  <h2 id="people-h" class="h-section">People</h2>
+  <ul class="people__list">
+    <li><b>Olena Hrytsai</b><span class="mono">Founder, architect</span></li>
+    <li><b>Marko Dub</b><span class="mono">Founder, architect</span></li>
+    <li><b>Iryna Sokil</b><span class="mono">Associate, retrofit</span></li>
+    <li><b>Yurii Matviiv</b><span class="mono">Associate, site work</span></li>
+    <li><b>Sofiia Kravets</b><span class="mono">Architect</span></li>
+    <li><b>Denys Holub</b><span class="mono">Architect</span></li>
+    <li><b>Kateryna Lys</b><span class="mono">Architect</span></li>
+    <li><b>Andrii Pavliuk</b><span class="mono">Structural engineer</span></li>
+    <li><b>Halyna Tkach</b><span class="mono">Interiors</span></li>
+    <li><b>Roman Bilyk</b><span class="mono">Models and workshop</span></li>
+    <li><b>Mariana Shevchuk</b><span class="mono">Graduate architect</span></li>
+    <li><b>Ostap Vovk</b><span class="mono">Graduate architect</span></li>
+    <li><b>Nadiia Koval</b><span class="mono">Studio manager</span></li>
+    <li><b>Taras Hnatiuk</b><span class="mono">Accounts</span></li>
+  </ul>
+  <p class="people__jobs">We are not hiring right now. Students can write to us about summer placements at <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+</section>

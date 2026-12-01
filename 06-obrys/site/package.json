@@ -1,0 +1,12 @@
+{
+  "name": "obrys-site",
+  "private": true,
+  "description": "OBRYS architects (fictional studio). Eleventy source; builds into the folder above.",
+  "scripts": {
+    "build": "eleventy",
+    "watch": "eleventy --watch"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8"
+  }
+}

@@ -1,0 +1,91 @@
+---
+layout: base.njk
+pageClass: home
+preload: /assets/img/tannery-dusk-l.webp
+---
+<section class="hero" aria-labelledby="hero-title">
+  <p class="hero__meta mono">Architecture and retrofit<span aria-hidden="true"> · </span><br class="br-phone">Lviv, since 2014</p>
+  <h1 id="hero-title" class="hero__title">
+    <span class="l1">We build with</span>
+    <span class="l2">what is already</span>
+    <span class="l3">there.</span>
+  </h1>
+  <figure class="hero__img" data-reveal="up">
+    <img src="{{ 'tannery-dusk' | img }}" srcset="{{ 'tannery-dusk' | srcset }}" sizes="(min-width: 760px) 60vw, 100vw" width="1600" height="900" alt="Offices in a converted tannery at dusk: glass rooms lit from inside under an old steel frame" fetchpriority="high">
+  </figure>
+  <div class="hero__text">
+    <p>OBRYS is a studio of fourteen people, most of them architects. Most of our work starts with a building that someone else put up: a factory, a panel block, an attic. We keep what still works and add as little as we can.</p>
+    <a class="arrow-link" href="#work">See four projects <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<section class="work" id="work" aria-labelledby="work-title">
+  <div class="work__head">
+    <h2 id="work-title" class="h-section">Selected work</h2>
+    <p class="work__count mono" aria-hidden="true"><span data-count>01</span> / {{ projects.length | pad }}</p>
+    <p class="work__hint mono"><span class="only-mouse">Drag, scroll or use the arrow keys</span><span class="only-touch">Swipe to see more</span></p>
+  </div>
+  <div class="rail" data-rail tabindex="0" role="region" aria-label="Selected work, scrolls sideways">
+    <ol class="rail__track">
+      {% for p in projects %}
+      <li class="card card--{{ p.card }}">
+        <a class="card__link" href="/work/{{ p.slug }}/">
+          <span class="card__frame">
+            <img src="{{ p.hero | img('s') }}" srcset="{{ p.hero | srcset }}" sizes="(min-width: 760px) {% if p.card == 'wide' %}52vw{% else %}30vw{% endif %}, 84vw" width="1600" height="900" alt="" loading="lazy" draggable="false">
+          </span>
+          <span class="card__no mono">{{ loop.index | pad }}</span>
+          <span class="card__title">{{ p.title }}</span>
+          <span class="card__meta mono">{{ p.place }} · {{ p.year }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+  <div class="rail__bar" aria-hidden="true"><span data-rail-bar></span></div>
+</section>
+
+<section class="stance" aria-labelledby="stance-title">
+  <h2 id="stance-title" class="mono stance__label">How we think</h2>
+  <p class="stance__text">The greenest building is usually the one that is already standing. Before we draw anything new, we measure what is there, <em>by hand</em>, and ask what it would take to keep it.</p>
+  <dl class="stance__figures">
+    <div><dt class="mono">Buildings finished</dt><dd>23</dd></div>
+    <div><dt class="mono">Of them, reuse or retrofit</dt><dd>16</dd></div>
+    <div><dt class="mono">On site now</dt><dd>1</dd></div>
+  </dl>
+</section>
+
+<section class="index" aria-labelledby="index-title">
+  <h2 id="index-title" class="h-section">Index of work</h2>
+  <ul class="index__table">
+    <li class="index__row index__row--head" aria-hidden="true">
+      <span class="mono">Year</span>
+      <span class="mono">Project</span>
+      <span class="mono">Place</span>
+      <span class="mono">Type</span>
+      <span class="mono">Status</span>
+    </li>
+    {% for p in projects %}
+    <li>
+      <a class="index__row" href="/work/{{ p.slug }}/" data-preview="{{ p.hero | img('s') | prefixed }}">
+        <span class="mono">{{ p.year }}</span>
+        <span class="index__name">{{ p.title }}</span>
+        <span>{{ p.place }}</span>
+        <span>{{ p.type }}</span>
+        <span class="mono">{{ p.status }}</span>
+      </a>
+    </li>
+    {% endfor %}
+    {% for a in site.archive %}
+    <li class="index__row index__row--quiet">
+      <span class="mono">{{ a.year }}</span>
+      <span class="index__name">{{ a.title }}</span>
+      <span>{{ a.place }}</span>
+      <span>{{ a.type }}</span>
+      <span class="mono">{{ a.status }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="index__note mono">A selection. Linked rows have a page of their own; the rest are older or unbuilt.</p>
+</section>
+
+<div class="peek" aria-hidden="true"><img alt=""></div>

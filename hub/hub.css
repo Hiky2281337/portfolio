@@ -124,6 +124,7 @@ a {
 }
 .me {
   font: 700 18px/1 var(--sans);
+  padding: 13px 0;
   text-decoration: none;
   margin-right: auto;
   white-space: nowrap;
@@ -164,6 +165,44 @@ a {
 }
 .lang a:hover {
   background: rgba(20, 20, 20, 0.07);
+}
+
+/* Language switch: the pages cross-fade instead of reloading, the header
+   fades with the page and the dark marker slides to the new language. */
+@view-transition {
+  navigation: auto;
+}
+.lang span[aria-current] {
+  view-transition-name: lang-on;
+}
+/* Out, then in: the two languages never show on top of each other */
+::view-transition-old(root) {
+  animation: vt-out 0.14s ease-in both;
+}
+::view-transition-new(root) {
+  animation: vt-in 0.26s ease-out 0.1s both;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+::view-transition-group(lang-on) {
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
 
 /* ---------- buttons ---------- */
@@ -246,6 +285,11 @@ a {
   border-radius: 999px;
   box-shadow: inset 0 0 0 1px var(--line);
   font: 400 14px/1.2 var(--mono);
+}
+.facts li:first-child {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: none;
 }
 
 /* Quick index of the eight sites, next to the headline on wide screens */
@@ -386,6 +430,7 @@ a {
   color: var(--t-soft);
 }
 .t-shot {
+  position: relative;
   display: block;
   margin-top: clamp(16px, 2vw, 24px);
   aspect-ratio: 16 / 10;
@@ -394,18 +439,31 @@ a {
   background: var(--t-line);
   box-shadow: 0 0 0 1px var(--t-line);
 }
-.t-shot img {
+.t-shot img,
+.t-shot video {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: top;
-  transition: transform 0.6s var(--ease);
+  transition:
+    transform 0.6s var(--ease),
+    opacity 0.4s ease;
+}
+/* The scroll-through clip fades in over the still once it is playing */
+.t-shot video {
+  opacity: 0;
+}
+.t-shot video.on {
+  opacity: 1;
 }
 .t-shot + .t-name {
   margin-top: clamp(18px, 2.4vw, 30px);
 }
-.tile:hover .t-shot img {
+.tile:hover .t-shot img,
+.tile:hover .t-shot video {
   transform: scale(1.03);
 }
 .t-no {
@@ -649,8 +707,8 @@ a {
 }
 .services .ex a {
   display: inline-block;
-  padding: 12px 0;
-  margin: -12px 0;
+  padding: 13px 0;
+  margin: -13px 0;
   text-underline-offset: 3px;
 }
 .contact :focus-visible {
@@ -673,11 +731,33 @@ a {
   background: #fff;
   counter-increment: s;
 }
-.steps li::before {
-  content: '0' counter(s);
-  display: block;
+.steps li {
+  display: flex;
+  flex-direction: column;
+}
+.steps .when {
   font: 400 14px/1 var(--mono);
   color: var(--blue);
+  letter-spacing: 0.02em;
+}
+/* A seven-day strip: the filled days are this step's share of the week */
+.wk {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-top: 14px;
+}
+.wk i {
+  height: 8px;
+  border-radius: 3px;
+  background: #e6e5df;
+}
+.wk i.on {
+  background: var(--blue);
+}
+.sec-head p b {
+  color: var(--ink);
+  font-weight: 700;
 }
 .steps h3 {
   margin: 18px 0 8px;
@@ -1114,11 +1194,11 @@ a.c-item:hover {
     text-decoration: none;
   }
   .dock a:first-child {
-    background: #2aabee;
+    background: #1574c4;
     color: #fff;
   }
   .dock .dock-ig {
-    background: linear-gradient(45deg, #f09433, #dc2743 50%, #bc1888);
+    background: linear-gradient(45deg, #c2410c, #be185d 55%, #7e22ce);
     color: #fff;
   }
   .dock svg {
@@ -1150,7 +1230,7 @@ a.c-item:hover {
 @media (max-width: 380px) {
   .lang a,
   .lang span {
-    min-width: 40px;
+    min-width: 44px;
     padding: 0 8px;
   }
   .me {

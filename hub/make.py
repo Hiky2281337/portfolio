@@ -37,6 +37,10 @@ PROJECTS = [
     dict(id='budka', path='08-budka/', name='BUDKA', stack=['Vue 3', 'Vite', 'Mobile app']),
 ]
 
+# Plain-word tags get a Ukrainian label; technology names stay as they are.
+STACK_UK = {'Scroll video': 'Відео при прокрутці', 'Cart': 'Кошик', '3D model': '3D-модель', 'Real data': 'Реальні дані',
+            'Multi-page': 'Багатосторінковий', 'Mobile app': 'Мобільний застосунок'}
+
 T = {
     'en': dict(
         lang='en',
@@ -49,9 +53,9 @@ T = {
         lead='I’m Myron, a web developer from Ukraine. I build online shops, product pages, company websites, event sites and ordering apps. Open any of the eight below and click around: they all work, on a phone too.',
         cta_work='See the 8 sites',
         cta_tg='Message me on Telegram',
-        facts=['8 working sites', 'Every page checked on phones', 'English C1 · Ukrainian', 'Remote: Ukraine and EU'],
+        facts=['Live in 7 days or less', '8 working sites', 'Every page checked on phones', 'English C1 · Ukrainian', 'Remote: Ukraine and EU'],
         work_h='Eight sites you can open right now',
-        work_p='Each one is made for a different kind of business, with its own design and its own technology. Tap a card to go to the site, and use your browser’s Back button to return here.',
+        work_p='Each one is made for a different kind of business, with its own design and its own technology. Tap a card to open the site; the Portfolio button in its corner brings you back here.',
         keys='Tip: press <kbd>1</kbd>–<kbd>8</kbd> on your keyboard to open a project.',
         honest='Seven of these are concept projects: the brands, prices and people are made up, so you can try everything freely, from the cart to the checkout. Nothing is charged. The data story (05) is built on real job ads.',
         try_h='Try on the site',
@@ -111,11 +115,12 @@ T = {
             ('Interactive report', 'Your numbers turned into a story people actually read to the end.', [('05', 'The Remote Desk')]),
         ],
         proc_h='How we work together',
+        proc_p=('From your first message to a live site: ', 'up to one week.', ' You see progress every day, not just the result at the end.'),
         steps=[
-            ('Tell me about your business', 'A short call or messages in Telegram. I ask what you sell, who your customers are and what the site should do.'),
-            ('Structure and design', 'I propose the pages and the look. You see it before any code is written and can change anything.'),
-            ('Building', 'You get a link and watch the site come together. I check every page on phones and computers.'),
-            ('Launch', 'I put the site on your domain, show you how to update it and stay in touch for fixes.'),
+            ('Day 1', 'Tell me about your business', 'A short call or messages in Telegram. I ask what you sell, who your customers are and what the site should do.'),
+            ('Days 1–2', 'Structure and design', 'I propose the pages and the look. You see it before any code is written and can change anything.'),
+            ('Days 3–6', 'Building', 'You get a link and watch the site come together. I check every page on phones and computers.'),
+            ('Day 7', 'Launch', 'I put the site on your domain, show you how to update it and stay in touch for fixes.'),
         ],
         about_h='About me',
         about=[
@@ -152,9 +157,9 @@ T = {
         lead='Я Мирон, веброзробник з України. Створюю інтернет-магазини, сторінки продуктів, сайти компаній, сайти подій і застосунки для замовлень. Відкрийте будь-який із восьми сайтів нижче й спробуйте: усі працюють, і на телефоні теж.',
         cta_work='Дивитися 8 сайтів',
         cta_tg='Написати в Telegram',
-        facts=['8 робочих сайтів', 'Кожна сторінка перевірена на телефонах', 'Українська · English C1', 'Віддалено: Україна та ЄС'],
+        facts=['Готовий сайт — до 7 днів', '8 робочих сайтів', 'Кожна сторінка перевірена на телефонах', 'Українська · English C1', 'Віддалено: Україна та ЄС'],
         work_h='Вісім сайтів, які можна відкрити просто зараз',
-        work_p='Кожен зроблено для іншого типу бізнесу, з власним дизайном і власною технологією. Натисніть на картку, щоб перейти на сайт, а кнопкою «Назад» у браузері повертайтеся сюди. Самі сайти англійською мовою.',
+        work_p='Кожен зроблено для іншого типу бізнесу, з власним дизайном і власною технологією. Натисніть на картку, щоб відкрити сайт, а кнопка «Портфоліо» в його кутку поверне вас сюди. Самі сайти англійською мовою.',
         keys='Порада: натисніть <kbd>1</kbd>–<kbd>8</kbd> на клавіатурі, щоб відкрити проєкт.',
         honest='Сім із них — концепт-проєкти: бренди, ціни й люди вигадані, тож можна спокійно спробувати все, від кошика до оформлення замовлення. Гроші ніде не списуються. Історія з даними (05) побудована на реальних вакансіях.',
         try_h='Що спробувати на сайті',
@@ -214,11 +219,12 @@ T = {
             ('Інтерактивний звіт', 'Ваші цифри у вигляді історії, яку справді дочитують до кінця.', [('05', 'The Remote Desk')]),
         ],
         proc_h='Як ми працюємо',
+        proc_p=('Від першого повідомлення до готового сайту — ', 'до одного тижня.', ' Ви бачите прогрес щодня, а не лише результат наприкінці.'),
         steps=[
-            ('Розкажіть про свій бізнес', 'Короткий дзвінок або переписка в Telegram. Я запитаю, що ви продаєте, хто ваші клієнти і що має робити сайт.'),
-            ('Структура й дизайн', 'Я пропоную сторінки та вигляд сайту. Ви бачите все ще до початку розробки й можете будь-що змінити.'),
-            ('Розробка', 'Ви отримуєте посилання і бачите, як сайт збирається. Я перевіряю кожну сторінку на телефонах і комп’ютерах.'),
-            ('Запуск', 'Я розміщую сайт на вашому домені, показую, як його оновлювати, і лишаюся на зв’язку для правок.'),
+            ('День 1', 'Розкажіть про свій бізнес', 'Короткий дзвінок або переписка в Telegram. Я запитаю, що ви продаєте, хто ваші клієнти і що має робити сайт.'),
+            ('Дні 1–2', 'Структура й дизайн', 'Я пропоную сторінки та вигляд сайту. Ви побачите все до початку розробки й зможете будь-що змінити.'),
+            ('Дні 3–6', 'Розробка', 'Ви отримуєте посилання і бачите, як сайт збирається. Я перевіряю кожну сторінку на телефонах і комп’ютерах.'),
+            ('День 7', 'Запуск', 'Я розміщую сайт на вашому домені, показую, як його оновлювати, і лишаюся на зв’язку для правок.'),
         ],
         about_h='Про мене',
         about=[
@@ -256,12 +262,12 @@ def page(code):
     for i, p in enumerate(PROJECTS, 1):
         x = t['p'][p['id']]
         tries = ''.join(f'<li>{e(s)}</li>' for s in x['tries'])
-        stack = ''.join(f'<li>{e(s)}</li>' for s in p['stack'])
+        stack = ''.join(f'<li>{e(STACK_UK.get(s, s) if code == "uk" else s)}</li>' for s in p['stack'])
         tiles.append(f'''
         <li>
           <a class="tile tile--{p['id']}" href="{pre}{p['path']}" data-key="{i}">
             <span class="t-top"><span class="t-no">{i:02d}</span><span>{e(x['type'])}</span></span>
-            <span class="t-shot"><img src="{pre}hub/shots/{p['path'].strip('/')}.webp" width="1200" height="750" alt="" {'loading="lazy" ' if i > 2 else ''}decoding="async"></span>
+            <span class="t-shot"><img src="{pre}hub/shots/{p['path'].strip('/')}.webp" width="800" height="500" alt="" {'loading="lazy" ' if i > 2 else ''}decoding="async"><video muted playsinline loop preload="none" data-src="{pre}hub/shots/{p['path'].strip('/')}.mp4" data-src-s="{pre}hub/shots/{p['path'].strip('/')}-s.mp4" aria-hidden="true" tabindex="-1"></video></span>
             <h3 class="t-name">{e(p['name'])}</h3>
             <p class="t-desc">{e(x['desc'])}</p>
             <div class="t-try">
@@ -288,16 +294,22 @@ def page(code):
         + '</p></li>'
         for n, (h, d, ex) in enumerate(t['services'], 1)
     )
-    steps = ''.join(f'<li><h3>{e(h)}</h3><p>{e(d)}</p></li>' for h, d in t['steps'])
+    spans = [(1, 1), (1, 2), (3, 6), (7, 7)]
+    def week(a, b):
+        cells = ''.join(f'<i{" class=on" if a <= n <= b else ""}></i>' for n in range(1, 8))
+        return f'<span class="wk" aria-hidden="true">{cells}</span>'
+    steps = ''.join(
+        f'<li><span class="when">{e(w)}</span>{week(*spans[i])}<h3>{e(h)}</h3><p>{e(d)}</p></li>'
+        for i, (w, h, d) in enumerate(t['steps']))
     about_p = ''.join(f'<p>{e(s)}</p>' for s in t['about'])
     about_dl = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in t['about_dl'])
     facts = ''.join(f'<li>{e(f)}</li>' for f in t['facts'])
     nav = ''.join(f'<a href="{h}">{e(l)}</a>' for h, l in t['nav'])
     o_href, o_short, o_long = t['other']
     here = 'EN' if code == 'en' else 'UA'
-    lang_switch = (f'<span aria-current="true">{here}</span><a href="{o_href}" hreflang="{"uk" if code == "en" else "en"}" lang="{"uk" if code == "en" else "en"}" aria-label="{o_long}">{o_short}</a>'
+    lang_switch = (f'<span aria-current="true">{here}</span><a href="{o_href}" data-lang-go hreflang="{"uk" if code == "en" else "en"}" lang="{"uk" if code == "en" else "en"}" aria-label="{o_long}">{o_short}</a>'
                    if code == 'en' else
-                   f'<a href="{o_href}" hreflang="en" lang="en" aria-label="{o_long}">{o_short}</a><span aria-current="true">{here}</span>')
+                   f'<a href="{o_href}" data-lang-go hreflang="en" lang="en" aria-label="{o_long}">{o_short}</a><span aria-current="true">{here}</span>')
     url = SITE if code == 'en' else SITE + 'uk/'
     L = t['c_labels']
 
@@ -313,6 +325,7 @@ def page(code):
 <link rel="alternate" hreflang="en" href="{SITE}">
 <link rel="alternate" hreflang="uk" href="{SITE}uk/">
 <link rel="alternate" hreflang="x-default" href="{SITE}">
+<link rel="prefetch" href="{o_href}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(t['title'])}">
 <meta property="og:description" content="{e(t['desc'])}">
@@ -383,7 +396,7 @@ def page(code):
 
   <section class="sec" id="process" aria-labelledby="proc-h">
     <div class="wrap">
-      <div class="sec-head"><h2 id="proc-h">{e(t['proc_h'])}</h2></div>
+      <div class="sec-head"><h2 id="proc-h">{e(t['proc_h'])}</h2><p>{e(t['proc_p'][0])}<b>{e(t['proc_p'][1])}</b>{e(t['proc_p'][2])}</p></div>
       <ol class="steps">{steps}</ol>
     </div>
   </section>
@@ -422,6 +435,36 @@ def page(code):
   <a class="dock-ig" href="https://www.instagram.com/{c['ig']}/" target="_blank" rel="noopener">{ICON['ig']} Instagram</a>
 </nav>
 <div class="toast" role="status" aria-live="polite"></div>
+<script>
+// After a language switch, land on the same part of the page (set in hub.js).
+// Fonts can still reflow the page, so it is re-applied when they and the page
+// have loaded, unless the visitor has started scrolling by then.
+(function () {{
+  try {{
+    var v = sessionStorage.getItem('mm-lang-pos');
+    if (!v) return;
+    sessionStorage.removeItem('mm-lang-pos');
+    v = JSON.parse(v);
+    var el = v.end ? null : document.querySelector(v.s);
+    if (!el && !v.end) return;
+    var moved = false;
+    var stop = function () {{ moved = true; }};
+    addEventListener('wheel', stop, {{ once: true, passive: true }});
+    addEventListener('touchstart', stop, {{ once: true, passive: true }});
+    addEventListener('keydown', stop, {{ once: true }});
+    var go = function () {{
+      if (moved) return;
+      var y = v.end
+        ? document.documentElement.scrollHeight
+        : el.getBoundingClientRect().top + scrollY + (v.f != null ? v.f * el.offsetHeight : -v.o);
+      scrollTo({{ top: y, behavior: 'instant' }});
+    }};
+    go();
+    if (document.fonts) document.fonts.ready.then(go);
+    addEventListener('load', go);
+  }} catch (e) {{}}
+}})();
+</script>
 <script src="{pre}hub/hub.js" type="module"></script>
 </body>
 </html>

@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { PLANS, FREE_LIMIT, eur } from '../lib/money.js';
-import { goTo } from '../lib/scroll.js';
 
 const ROWS = [
   ['Incoming per month', `Up to ${eur(FREE_LIMIT, 0)}`, 'No limit', 'No limit'],
@@ -20,16 +19,13 @@ export default function Pricing({ onChoose }) {
   const [yearly, setYearly] = useState(false);
   const choose = id => {
     onChoose(id);
-    goTo('#signup', { onDone: () => document.getElementById('signup-email')?.focus({ preventScroll: true }) });
+    document.getElementById('signup')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    setTimeout(() => document.getElementById('signup-email')?.focus({ preventScroll: true }), 500);
   };
   return (
-    <section className="sec pricing" id="pricing" aria-labelledby="pricing-h">
-      <div className="wrap">
+    <section className="pricing" id="pricing" aria-labelledby="pricing-h">
       <div className="pricing__head">
-        <div className="sec__head">
-          <p className="label">Pricing</p>
-          <h2 id="pricing-h">Three plans, priced in euros, no contract</h2>
-        </div>
+        <h2 id="pricing-h">Three plans, priced in euros, no contract</h2>
         <div className="switch" role="group" aria-label="Billing period">
           <button type="button" aria-pressed={!yearly} onClick={() => setYearly(false)}>Monthly</button>
           <button type="button" aria-pressed={yearly} onClick={() => setYearly(true)}>Yearly <small>2 months free</small></button>
@@ -41,7 +37,7 @@ export default function Pricing({ onChoose }) {
             <div className="plan-card__top">
               <h3 className="compare__name">{p.name}</h3>
               <span className="compare__price">
-                <span className="num">{eur(yearly ? p.year : p.month, 0)}</span><small>{p.month ? (yearly ? ' / year' : ' / month') : ' forever'}</small>
+                {eur(yearly ? p.year : p.month, 0)}<small>{p.month ? (yearly ? ' / year' : ' / month') : ' forever'}</small>
               </span>
               <span className="compare__note">{p.note}</span>
             </div>
@@ -53,7 +49,7 @@ export default function Pricing({ onChoose }) {
                 </div>
               ))}
             </dl>
-            <button type="button" className={`btn ${p.id === 'pro' ? 'btn--primary' : 'btn--line'} btn--wide`} onClick={() => choose(p.id)}>
+            <button type="button" className={`btn ${p.id === 'pro' ? 'btn--green' : 'btn--line'} btn--wide`} onClick={() => choose(p.id)}>
               Choose {p.name}
             </button>
           </li>
@@ -68,7 +64,7 @@ export default function Pricing({ onChoose }) {
                 <th scope="col" key={p.id} className={p.id === 'pro' ? 'is-pick' : undefined}>
                   <span className="compare__name">{p.name}</span>
                   <span className="compare__price">
-                    <span className="num">{eur(yearly ? p.year : p.month, 0)}</span><small>{p.month ? (yearly ? ' / year' : ' / month') : ' forever'}</small>
+                    {eur(yearly ? p.year : p.month, 0)}<small>{p.month ? (yearly ? ' / year' : ' / month') : ' forever'}</small>
                   </span>
                   <span className="compare__note">{p.note}</span>
                 </th>
@@ -88,7 +84,7 @@ export default function Pricing({ onChoose }) {
               <td />
               {PLANS.map(p => (
                 <td key={p.id} className={p.id === 'pro' ? 'is-pick' : undefined}>
-                  <button type="button" className={`btn ${p.id === 'pro' ? 'btn--primary' : 'btn--line'} btn--wide`} onClick={() => choose(p.id)}>
+                  <button type="button" className={`btn ${p.id === 'pro' ? 'btn--green' : 'btn--line'} btn--wide`} onClick={() => choose(p.id)}>
                     Choose {p.name}
                   </button>
                 </td>
@@ -96,7 +92,6 @@ export default function Pricing({ onChoose }) {
             </tr>
           </tfoot>
         </table>
-      </div>
       </div>
     </section>
   );

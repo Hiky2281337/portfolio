@@ -9,8 +9,10 @@
 .app::before, .app::after {
   content: ''; position: absolute; inset: 0; z-index: -1; border: 1px solid rgba(27, 26, 23, .5); border-radius: 6px; background: #f6f1e4;
 }
-.app::before { transform: rotate(2.2deg) translate(10px, 8px); }
-.app::after { transform: rotate(-1.4deg) translate(-8px, 12px); background: #efe8d6; z-index: -2; }
+.app { --fan: 1; --r1: 2.2deg; --x1: 10px; --y1: 8px; --r2: -1.4deg; --x2: -8px; --y2: 12px; }
+/* --fan goes 0 to 1 when the demo lands, so the sheets fan out from under it */
+.app::before { transform: rotate(calc(var(--r1) * var(--fan))) translate(calc(var(--x1) * var(--fan)), calc(var(--y1) * var(--fan))); }
+.app::after { transform: rotate(calc(var(--r2) * var(--fan))) translate(calc(var(--x2) * var(--fan)), calc(var(--y2) * var(--fan))); background: #efe8d6; z-index: -2; }
 
 .app__top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 18px; border-bottom: 1px solid #e4ddcc; flex-wrap: wrap; }
 .app__acct { display: flex; align-items: center; gap: 10px; line-height: 1.25; }
@@ -124,8 +126,7 @@
 .pot .btn { grid-column: 1 / -1; }
 
 @media (max-width: 560px) {
-  .app::before { transform: rotate(.7deg) translate(3px, 6px); }
-  .app::after { transform: rotate(-.5deg) translate(-3px, 10px); }
+  .app { --r1: .7deg; --x1: 3px; --y1: 6px; --r2: -.5deg; --x2: -3px; --y2: 10px; }
   .app__top { padding: 14px; }
   .app__sums { width: 100%; justify-content: space-between; text-align: left; }
   .app__sums-pot { text-align: right; }
@@ -140,3 +141,6 @@
 @media (prefers-reduced-motion: reduce) {
   .stamp, .split__bar span, .row--fresh { animation: none; }
 }
+/* QA pass, Dec 2026: bigger tap target for Reset, room in the invoice header on 360 */
+.app__foot .linkbtn { min-height: 44px; display: inline-flex; align-items: center; }
+.paper__head { gap: 12px; flex-wrap: wrap; }

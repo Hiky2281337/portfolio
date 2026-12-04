@@ -79,8 +79,8 @@ T = {
                 good='Tech and engineering companies, startups, B2B firms with a complex product to explain.'),
             'ledgerly': dict(
                 type='Finance app · SaaS landing page',
-                desc='A landing page for an app that helps Ukrainian freelancers bill EU clients and set aside their 5% tax. The first screen cycles through the app’s own screens, and a working version sits right under it.',
-                tries=['Write an invoice and “receive” the payment', 'Watch 5% go to the tax pot on its own', 'Work out how much you would save on fees', 'Scroll and watch the ledger open up'],
+                desc='A landing page for an app that helps Ukrainian freelancers bill EU clients and set aside their 5% tax. A working version of the app sits right on the first screen.',
+                tries=['Write an invoice and “receive” the payment', 'Watch 5% go to the tax pot on its own', 'Work out how much you would save on fees', 'Compare the plans'],
                 good='Apps and online services, fintech, any product sold by subscription.'),
             'desk': dict(
                 type='Data story · interactive report',
@@ -183,8 +183,8 @@ T = {
                 good='Технологічні та інженерні компанії, стартапи, B2B-бізнес зі складним продуктом.'),
             'ledgerly': dict(
                 type='Фінансовий застосунок · лендінг онлайн-сервісу',
-                desc='Лендінг застосунку, який допомагає українським ФОПам виставляти рахунки клієнтам з ЄС і відкладати 5% податку. Перший екран показує справжні екрани застосунку, а робоча версія — одразу під ним.',
-                tries=['Створіть рахунок і «отримайте» оплату', 'Подивіться, як 5% самі йдуть на податки', 'Порахуйте, скільки заощадите на комісіях', 'Гортайте й дивіться, як відкривається книга обліку'],
+                desc='Лендінг застосунку, який допомагає українським ФОПам виставляти рахунки клієнтам з ЄС і відкладати 5% податку. Робоча версія застосунку — просто на першому екрані.',
+                tries=['Створіть рахунок і «отримайте» оплату', 'Подивіться, як 5% самі йдуть на податки', 'Порахуйте, скільки заощадите на комісіях', 'Порівняйте тарифи'],
                 good='Застосунки й онлайн-сервіси, фінтех, будь-який продукт за підпискою.'),
             'desk': dict(
                 type='Історія з даними · інтерактивний звіт',

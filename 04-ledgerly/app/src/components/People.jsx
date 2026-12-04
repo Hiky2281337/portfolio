@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 const PEOPLE = [
   { img: 'designer', alt: 'Iryna working on a laptop in an armchair by a bookshelf', pos: '70% 40%', name: 'Iryna, product designer', city: 'Lviv', quote: 'Clients in Berlin get an invoice that looks like it came from a German studio. That alone shortened my payment times.' },
@@ -9,6 +9,15 @@ const PEOPLE = [
 
 export default function People() {
   const [paused, setPaused] = useState(false);
+  // Phones swipe the strip by hand; a counter and a thin bar show where you are.
+  const [at, setAt] = useState(0);
+  const stripRef = useRef(null);
+  const onStrip = () => {
+    const el = stripRef.current, card = el?.querySelector('.person');
+    if (!card) return;
+    const max = el.scrollWidth - el.clientWidth;
+    setAt(max <= 0 ? 0 : el.scrollLeft >= max - 4 ? PEOPLE.length - 1 : Math.round(el.scrollLeft / (card.offsetWidth + 14)));
+  };
   const card = (p, hidden) => (
     <li className="person" key={p.img + (hidden ? '-b' : '')} aria-hidden={hidden || undefined}>
       <img src={`media/${p.img}.webp`} alt={hidden ? '' : p.alt} style={{ objectPosition: p.pos }} width="800" height="600" loading="lazy" />
@@ -26,11 +35,15 @@ export default function People() {
           {paused ? 'Play the strip' : 'Pause the strip'}
         </button>
       </div>
-      <div className={`marquee${paused ? ' is-paused' : ''}`}>
+      <div className={`marquee${paused ? ' is-paused' : ''}`} ref={stripRef} onScroll={onStrip}>
         <ul className="marquee__track">
           {PEOPLE.map(p => card(p, false))}
           {PEOPLE.map(p => card(p, true))}
         </ul>
+      </div>
+      <div className="strip-meter" aria-hidden="true">
+        <span className="strip-meter__bar"><i style={{ '--at': at, '--n': PEOPLE.length }} /></span>
+        <span className="strip-meter__n">{at + 1} / {PEOPLE.length}</span>
       </div>
     </section>
   );

@@ -38,7 +38,7 @@ export default function MoneyFlow() {
           <span role="cell" />
           <span role="cell" className="book__entry"><b>Yours after tax, from this one invoice</b></span>
           <span role="cell" />
-          <span role="cell" className="num"><span className="ink-circle">{eur(1140)}</span></span>
+          <span role="cell" className="num"><span className="ink-circle">{eur(1140)}<svg className="ink-ring" viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M150 9C112 1 40 4 14 26 -4 42 18 70 82 74 140 78 196 64 194 38 192 16 150 6 102 7 76 8 52 12 40 16" /></svg></span></span>
         </div>
       </div>
     </section>

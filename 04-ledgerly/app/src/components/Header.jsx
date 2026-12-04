@@ -17,16 +17,20 @@ export default function Header() {
   // and comes back as soon as you scroll up.
   useEffect(() => {
     const mq = matchMedia('(max-width: 1020px)');
-    let last = scrollY;
+    let last = scrollY, hold = 0;
+    // After a tap on an in-page link the header stays put, so the section lands right under it.
+    const onLink = e => { if (e.target.closest('a[href^="#"]')) { hold = Date.now() + 1500; setTucked(false); } };
     const on = () => {
       const y = scrollY, d = y - last;
+      if (Date.now() < hold) { last = y; return; }
       if (!mq.matches || y < 160) setTucked(false);
       else if (d > 6) setTucked(true);
       else if (d < -6) setTucked(false);
       if (Math.abs(d) > 6) last = y;
     };
     addEventListener('scroll', on, { passive: true });
-    return () => removeEventListener('scroll', on);
+    document.addEventListener('click', onLink);
+    return () => { removeEventListener('scroll', on); document.removeEventListener('click', onLink); };
   }, []);
 
   // On narrow screens the links are a sideways row: keep the current one in view.

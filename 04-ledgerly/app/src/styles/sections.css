@@ -13,10 +13,8 @@ main > section { max-width: var(--max); margin: 0 auto; padding: clamp(72px, 10v
 .hero h1 { font-size: clamp(46px, 6.1vw, 92px); line-height: .98; letter-spacing: -.02em; }
 .hl {
   color: inherit; padding: 0 .08em; margin: 0 -.04em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
-  background: linear-gradient(100deg, transparent .2em, var(--hl) .2em calc(100% - .1em), transparent) 0 62% / 0% 62% no-repeat;
-  animation: marker .9s .45s cubic-bezier(.6, 0, .2, 1) forwards;
+  background: linear-gradient(100deg, transparent .2em, var(--hl) .2em calc(100% - .1em), transparent) 0 62% / 100% 62% no-repeat;
 }
-@keyframes marker { to { background-size: 100% 62%; } }
 .lede { margin-top: 24px; font-size: clamp(17px, 1.35vw, 19px); color: var(--ink-2); max-width: 34em; }
 .hero__actions .textlink { min-height: 44px; display: inline-flex; align-items: center; }
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 30px; }
@@ -27,16 +25,10 @@ main > section { max-width: var(--max); margin: 0 auto; padding: clamp(72px, 10v
 .hero__facts dd { margin: 2px 0 0; font: 400 28px/1.1 var(--serif); white-space: nowrap; }
 .hero__demo { position: relative; }
 .hero__hint { margin-top: 26px; font: italic 400 17px/1.3 var(--serif); color: var(--ink-3); text-align: center; }
-.hero__copy > *, .hero__demo { animation: rise .8s cubic-bezier(.2, .8, .2, 1) both; }
-.hero__copy > :nth-child(2) { animation-delay: .06s; } .hero__copy > :nth-child(3) { animation-delay: .12s; }
-.hero__copy > :nth-child(4) { animation-delay: .18s; } .hero__copy > :nth-child(5) { animation-delay: .24s; }
-.hero__demo { animation-delay: .2s; }
+/* Lines split by GSAP rise out of a mask; the extra room keeps descenders and the highlighter whole. */
+.ln-mask { padding: 0 .06em .14em; margin: 0 -.06em -.14em; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 
-/* Section headings rise in as they scroll into view (no JS) */
-@supports (animation-timeline: view()) {
-  main > section:not(.hero) h2 { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
-}
 
 /* Money flow: a ledger page written line by line as you scroll */
 .flow { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
@@ -58,15 +50,9 @@ main > section { max-width: var(--max); margin: 0 auto; padding: clamp(72px, 10v
 .book__row--total { border-bottom: 0; background: var(--paper); }
 .book__row--total .num { font: 400 24px/1 var(--serif); }
 .ink-circle { position: relative; display: inline-block; padding: 4px 2px; }
-.ink-circle::after {
-  content: ''; position: absolute; inset: -6px -12px; border: 2px solid var(--margin); border-radius: 52% 46% 55% 44% / 60% 48% 52% 42%; transform: rotate(-4deg);
-}
-@supports (animation-timeline: view()) {
-  .book__row:not(.book__row--head) { animation: write linear both; animation-timeline: view(); animation-range: entry 10% entry 100%; }
-  @keyframes write { from { clip-path: inset(0 100% 0 0); opacity: .2; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
-  .ink-circle::after { animation: circle linear both; animation-timeline: view(); animation-range: cover 30% cover 55%; }
-  @keyframes circle { from { clip-path: polygon(50% 50%, 0 0, 0 0); opacity: 0; } 30% { opacity: 1; } to { clip-path: polygon(50% 50%, -50% -50%, 150% -50%, 150% 150%, -50% 150%, -50% -50%); opacity: 1; } }
-}
+/* a hand-drawn red ring, drawn by GSAP when the total comes into view */
+.ink-ring { position: absolute; inset: -12px -18px; width: calc(100% + 36px); height: calc(100% + 24px); overflow: visible; pointer-events: none; transform: rotate(-3deg); }
+.ink-ring path { fill: none; stroke: var(--margin); stroke-width: 2.2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 
 /* Calculator: a till receipt */
 .calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: clamp(32px, 6vw, 96px); align-items: center; }
@@ -234,7 +220,7 @@ main > section { max-width: var(--max); margin: 0 auto; padding: clamp(72px, 10v
 }
 @media (prefers-reduced-motion: reduce) {
   .hl { animation: none; background-size: 100% 62%; }
-  .hero__copy > *, .hero__demo, .qa__answer { animation: none; }
+  .qa__answer { animation: none; }
 }
 
 /* ---------- phone review, Dec 2026 ---------- */
@@ -268,4 +254,49 @@ main > section { max-width: var(--max); margin: 0 auto; padding: clamp(72px, 10v
   .marquee__track { animation: none; padding-inline: var(--gut); gap: 14px; }
   .marquee__track > [aria-hidden] { display: none; }
   .person { width: min(82vw, 320px); scroll-snap-align: start; }
+}
+
+/* ---------- improvements, Dec 2026 ---------- */
+/* Pricing on phones: tabs pick one plan card at a time instead of three long cards. */
+.plan-tabs { display: none; }
+@media (max-width: 700px) {
+  .plan-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0 0 14px; border: 1px solid var(--ink); border-radius: 3px; padding: 3px; background: var(--sheet); }
+  .plan-tabs button {
+    border: 0; background: none; border-radius: 2px; min-height: 52px; padding: 6px 4px; cursor: pointer; font-weight: 700; font-size: 15px; line-height: 1.15;
+    display: grid; place-content: center; gap: 2px; transition: background-color .2s, color .2s; -webkit-tap-highlight-color: transparent;
+  }
+  .plan-tabs button small { font-weight: 550; font-size: 12px; color: var(--ink-3); transition: color .2s; }
+  .plan-tabs button[aria-selected='true'] { background: var(--ink); color: var(--paper); }
+  .plan-tabs button[aria-selected='true'] small { color: var(--hl); }
+  .plan-tabs button:active { transform: scale(.97); }
+  .plan-card:not(.is-shown) { display: none; }
+}
+/* People on phones: where you are in the swiped strip. */
+.strip-meter { display: none; }
+@media (max-width: 700px) {
+  .strip-meter { display: flex; align-items: center; gap: 14px; padding: 6px var(--gut) 0; }
+  .strip-meter__bar { flex: 1; height: 2px; background: #ddd4bf; position: relative; overflow: hidden; border-radius: 1px; }
+  .strip-meter__bar i { position: absolute; inset: 0 auto 0 0; width: calc(100% / var(--n)); background: var(--ink); transform: translateX(calc(var(--at) * 100%)); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+  .strip-meter__n { font: italic 400 17px/1 var(--serif); color: var(--ink-2); font-variant-numeric: tabular-nums; min-width: 3ch; text-align: right; }
+}
+/* Phones: the ink ring hugs the total so it never runs into the label beside it. */
+@media (max-width: 700px) {
+  .book__row--total { column-gap: 22px; }
+  .ink-ring { inset: -10px -10px; width: calc(100% + 20px); height: calc(100% + 20px); }
+}
+/* QA pass, Dec 2026 */
+.hero__facts div { display: flex; flex-direction: column; justify-content: flex-end; }
+@media (max-width: 420px) {
+  .hero__facts div { padding: 0 8px; }
+  .hero__facts dd { font-size: 19px; white-space: nowrap; }
+}
+@media (max-width: 700px) {
+  .plan-card dl div { align-items: center; min-height: 44px; padding: 6px 0; }
+  .plan-card dd { line-height: 1.3; }
+  .plan-card .tick { font-size: 16px; line-height: 1; }
+}
+.compare tfoot .btn { white-space: nowrap; padding-inline: 10px; }
+.qa__more a { display: inline-block; padding: 10px 0; margin: -10px 0; }
+@media (max-height: 480px) and (orientation: landscape) {
+  main > section { padding-block: 48px; }
 }

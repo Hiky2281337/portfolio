@@ -6,7 +6,7 @@ export default function Hero({ onFree }) {
       <div className="hero__copy">
         <p className="kicker">For Ukrainian FOPs, 3rd group, invoicing EU clients</p>
         <h1>
-          Your invoices, taxes and euros, kept in <mark className="hl">one ledger</mark>.
+          Your invoices, taxes and euros, kept in <span className="nowrap"><mark className="hl">one ledger</mark>.</span>
         </h1>
         <p className="lede">
           Ledgerly writes reverse-charge invoices in English, takes SEPA payments into a euro

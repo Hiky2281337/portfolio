@@ -169,7 +169,7 @@ export default function Demo() {
 
 function InvoiceForm({ nextNo, onSend }) {
   const [client, setClient] = useState('nord');
-  const [work, setWork] = useState('UI design for the checkout flow');
+  const [work, setWork] = useState('Checkout redesign');
   const [amount, setAmount] = useState('1200');
   const [touched, setTouched] = useState(false);
   const c = clientOf(client);

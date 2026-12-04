@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { goTo, reduced } from '../lib/motion.js';
 import { PLANS, FREE_LIMIT, eur } from '../lib/money.js';
 
 const ROWS = [
@@ -19,8 +21,23 @@ export default function Pricing({ onChoose }) {
   const [yearly, setYearly] = useState(false);
   const choose = id => {
     onChoose(id);
-    document.getElementById('signup')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    setTimeout(() => document.getElementById('signup-email')?.focus({ preventScroll: true }), 500);
+    goTo('#signup');
+    setTimeout(() => document.getElementById('signup-email')?.focus({ preventScroll: true }), 900);
+  };
+  // On phones one plan card shows at a time, picked from the tabs above it.
+  const [shown, setShown] = useState('pro');
+  const cardsRef = useRef(null), firstShow = useRef(true);
+  useEffect(() => {
+    if (firstShow.current) { firstShow.current = false; return; }
+    const card = cardsRef.current?.querySelector('.plan-card.is-shown');
+    if (card && !reduced()) gsap.fromTo(card, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power2.out' });
+  }, [shown]);
+  const tabKey = e => {
+    const i = PLANS.findIndex(p => p.id === shown), d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!d) return;
+    const next = PLANS[(i + d + PLANS.length) % PLANS.length].id;
+    setShown(next);
+    e.currentTarget.parentElement.querySelector(`[data-plan="${next}"]`)?.focus();
   };
   return (
     <section className="pricing" id="pricing" aria-labelledby="pricing-h">
@@ -31,9 +48,18 @@ export default function Pricing({ onChoose }) {
           <button type="button" aria-pressed={yearly} onClick={() => setYearly(true)}>Yearly <small>2 months free</small></button>
         </div>
       </div>
-      <ul className="plan-cards">
+      <div className="plan-tabs" role="tablist" aria-label="Plans">
+        {PLANS.map(p => (
+          <button key={p.id} type="button" role="tab" data-plan={p.id} id={`plan-tab-${p.id}`} aria-controls={`plan-card-${p.id}`}
+            aria-selected={shown === p.id} tabIndex={shown === p.id ? 0 : -1} onClick={() => setShown(p.id)} onKeyDown={tabKey}>
+            {p.name}<small>{eur(yearly ? p.year : p.month, 0)}</small>
+          </button>
+        ))}
+      </div>
+      <ul className="plan-cards" ref={cardsRef}>
         {PLANS.map((p, k) => (
-          <li key={p.id} className={`plan-card${p.id === 'pro' ? ' is-pick' : ''}`}>
+          <li key={p.id} id={`plan-card-${p.id}`} role="tabpanel" aria-labelledby={`plan-tab-${p.id}`}
+            className={`plan-card${p.id === 'pro' ? ' is-pick' : ''}${shown === p.id ? ' is-shown' : ''}`}>
             <div className="plan-card__top">
               <h3 className="compare__name">{p.name}</h3>
               <span className="compare__price">

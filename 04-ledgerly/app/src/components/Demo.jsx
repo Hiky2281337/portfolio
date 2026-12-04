@@ -122,15 +122,15 @@ export default function Demo() {
     <div className="app" ref={appRef} aria-label="Ledgerly demo account">
       <div className="app__top">
         <div className="app__acct">
-          <span className="app__avatar" aria-hidden="true">OK</span>
+          <span className="app__avatar num" aria-hidden="true">OK</span>
           <span>
             <strong>FOP Olena Kovalenko</strong>
             <small>EUR account · Ledgerly demo</small>
           </span>
         </div>
         <div className="app__sums" aria-live="polite">
-          <span><small>Available</small><b>{eur(balance)}</b></span>
-          <span className="app__sums-pot"><small>Tax pot</small><b>{eur(pot)}</b></span>
+          <span><small>Available</small><b className="num">{eur(balance)}</b></span>
+          <span className="app__sums-pot"><small>Tax pot</small><b className="num">{eur(pot)}</b></span>
         </div>
       </div>
 
@@ -160,7 +160,7 @@ export default function Demo() {
       </div>
 
       <div className="app__foot">
-        <span>Demo data is saved in this browser only.</span>
+        <span>Saved in this browser</span>
         <button type="button" className="linkbtn" onClick={() => go({ type: 'reset' })}>Reset demo</button>
       </div>
     </div>
@@ -222,7 +222,7 @@ function InvoiceForm({ nextNo, onSend }) {
         <p className="paper__total"><span>Total due</span><b>{ok ? eur(value) : '—'}</b></p>
       </article>
 
-      <button className="btn btn--green btn--wide" type="submit">Send invoice to {c.name.split(' ')[0]} {c.name.split(' ')[1]}</button>
+      <button className="btn btn--primary btn--wide" type="submit">Send invoice to {c.name.split(' ')[0]} {c.name.split(' ')[1]}</button>
     </form>
   );
 }
@@ -249,9 +249,9 @@ function Ledger({ state, onPay, onNew }) {
           const c = clientOf(inv.client);
           return (
             <li key={inv.id} className={`row row--${inv.status}${state.fresh === inv.id ? ' row--fresh' : ''}`} style={{ viewTransitionName: inv.id }}>
-              <span className="row__no">{no(inv.no)}</span>
+              <span className="row__no num">{no(inv.no)}</span>
               <span className="row__who"><b>{c.name}</b><small>{inv.work}</small></span>
-              <span className="row__amt">{eur(inv.amount)}</span>
+              <span className="row__amt num">{eur(inv.amount)}</span>
               {inv.status === 'paid'
                 ? <span className="stamp">Paid {shortDate(new Date(inv.paidAt || inv.date))}</span>
                 : <button type="button" className="btn btn--line btn--small" onClick={() => onPay(inv.id)}>Simulate payment</button>}
@@ -297,7 +297,7 @@ function TaxPot({ state }) {
         <div><dt>Declaration due</dt><dd>{longDate(q.file)} <small>({days} days)</small></dd></div>
         <div><dt>Payment due</dt><dd>{longDate(q.pay)}</dd></div>
       </dl>
-      <button type="button" className="btn btn--ink btn--wide" onClick={download}>Download declaration draft (XML)</button>
+      <button type="button" className="btn btn--line btn--wide" onClick={download}>Download declaration draft (XML)</button>
       <p className="pot__saved" role="status">{saved && <>Saved <b>{saved}</b> to your downloads. It is a draft for checking, not a filing.</>}</p>
     </div>
   );

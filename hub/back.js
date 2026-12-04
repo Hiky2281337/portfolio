@@ -91,17 +91,22 @@ ${phone.compact ? '#mm-back{width:44px;height:44px;padding:0;justify-content:cen
     };
     // The colour behind the page's last visible block: its own, else the
     // nearest ancestor's (a footer often draws no background of its own).
-    let el = [...document.querySelectorAll('footer')].filter((f) => f.getClientRects().length).pop();
-    if (!el) {
-      el = document.body.lastElementChild;
-      while (el && (el === a || ['SCRIPT', 'NOSCRIPT', 'STYLE'].includes(el.tagName) || !el.getClientRects().length)) {
-        el = el.previousElementSibling;
+    // Pages that render late (React, Vue) get it again once they have drawn.
+    const paint = () => {
+      let el = [...document.querySelectorAll('footer')].filter((f) => f.getClientRects().length).pop();
+      if (!el) {
+        el = document.body.lastElementChild;
+        while (el && (el === a || el === sp || ['SCRIPT', 'NOSCRIPT', 'STYLE'].includes(el.tagName) || !el.getClientRects().length)) {
+          el = el.previousElementSibling;
+        }
       }
-    }
-    let bg = null;
-    for (let n = el; n && !bg; n = n.parentElement) bg = solid(n);
-    bg = bg || 'transparent';
-    sp.style.background = bg;
+      let bg = null;
+      for (let n = el; n && !bg; n = n.parentElement) bg = solid(n);
+      sp.style.background = bg || 'transparent';
+    };
+    paint();
+    addEventListener('load', paint);
+    setTimeout(paint, 1500);
     a.before(sp);
   }
 
@@ -120,9 +125,6 @@ ${phone.compact ? '#mm-back{width:44px;height:44px;padding:0;justify-content:cen
   // A form field or a small button or link under the pill (a hero CTA, a form
   // button) wins: the pill steps aside until it has scrolled past. Whole-card
   // buttons don't count.
-  // A form field or a small button or link under the pill (a hero CTA, a form
-  // button) wins: the pill steps aside until it has scrolled past. Whole-card
-  // buttons don't count.
   const underControl = (r) => {
     const pts = [
       [r.left + 4, r.top + 4],
@@ -138,7 +140,7 @@ ${phone.compact ? '#mm-back{width:44px;height:44px;padding:0;justify-content:cen
         if (c && /^(INPUT|SELECT|TEXTAREA)$/.test(c.tagName)) return true; // form fields of any width
         if (c) {
           const q = c.getBoundingClientRect();
-          if (q.width < innerWidth * 0.6 && q.height < 120) return true;
+          if (q.height < 90 || (q.width < innerWidth * 0.6 && q.height < 120)) return true; // any button-sized control, or a small card
         }
         break;
       }

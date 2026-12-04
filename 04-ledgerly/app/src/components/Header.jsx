@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 
 const LINKS = [
   ['#demo', 'Live demo'],
-  ['#flow', 'How money moves'],
+  ['#flow', 'Money flow'],
   ['#calc', 'Fees'],
   ['#pricing', 'Pricing'],
   ['#questions', 'Questions'],
@@ -10,36 +10,18 @@ const LINKS = [
 
 export default function Header() {
   const [active, setActive] = useState('');
-  const [tucked, setTucked] = useState(false);
-  const navRef = useRef(null);
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const btnRef = useRef(null);
 
-  // On phones and tablets the two-row masthead slides away while you read down
-  // and comes back as soon as you scroll up.
   useEffect(() => {
-    const mq = matchMedia('(max-width: 1020px)');
-    let last = scrollY;
-    const on = () => {
-      const y = scrollY, d = y - last;
-      if (!mq.matches || y < 160) setTucked(false);
-      else if (d > 6) setTucked(true);
-      else if (d < -6) setTucked(false);
-      if (Math.abs(d) > 6) last = y;
-    };
+    const on = () => setScrolled(scrollY > 8);
+    on();
     addEventListener('scroll', on, { passive: true });
     return () => removeEventListener('scroll', on);
   }, []);
 
-  // On narrow screens the links are a sideways row: keep the current one in view.
-  useEffect(() => {
-    const nav = navRef.current;
-    if (!nav || nav.scrollWidth <= nav.clientWidth + 1) return;
-    const a = nav.querySelector(`a[href="#${active}"]`);
-    if (!a) return;
-    const left = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
-    nav.scrollTo({ left: Math.max(0, left), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  }, [active]);
-
-  // Highlight the section that is currently under the header.
+  // Highlight the section that is under the middle of the screen.
   useEffect(() => {
     const ids = LINKS.map(([href]) => href.slice(1));
     const seen = new Map();
@@ -51,11 +33,30 @@ export default function Header() {
     return () => io.disconnect();
   }, []);
 
+  // The phone menu: Escape closes it, the page under it stops scrolling, a wide screen closes it.
+  useEffect(() => {
+    if (!open) return;
+    const key = e => { if (e.key === 'Escape') { setOpen(false); btnRef.current?.focus(); } };
+    const mq = matchMedia('(min-width: 1021px)');
+    const wide = () => mq.matches && setOpen(false);
+    document.documentElement.style.overflow = 'hidden';
+    addEventListener('keydown', key);
+    mq.addEventListener('change', wide);
+    return () => {
+      document.documentElement.style.overflow = '';
+      removeEventListener('keydown', key);
+      mq.removeEventListener('change', wide);
+    };
+  }, [open]);
+
   return (
-    <header className={`masthead${tucked ? ' is-tucked' : ''}`} onFocus={() => setTucked(false)}>
-      <div className="masthead__row">
-        <a className="wordmark" href="#top" aria-label="Ledgerly, back to top">Ledger<em>ly</em></a>
-        <nav className="masthead__nav" ref={navRef} aria-label="Sections">
+    <>
+    <header className={`masthead${scrolled || open ? ' is-scrolled' : ''}`}>
+      <div className="wrap masthead__row">
+        <a className="wordmark" href="#top" aria-label="Ledgerly, back to top" onClick={() => setOpen(false)}>
+          <span className="mark" aria-hidden="true">L</span>Ledgerly
+        </a>
+        <nav className="masthead__nav" aria-label="Sections">
           <ul>
             {LINKS.map(([href, label]) => (
               <li key={href}>
@@ -64,9 +65,18 @@ export default function Header() {
             ))}
           </ul>
         </nav>
-        <a className="btn btn--ink btn--small" href="#signup">Open an account</a>
+        <a className="btn btn--primary btn--small masthead__cta" href="#signup">Open an account</a>
+        <button ref={btnRef} type="button" className="menu-btn" aria-expanded={open} aria-controls="sheet" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(o => !o)}>
+          <i aria-hidden="true" />
+        </button>
       </div>
-      <div className="readbar" aria-hidden="true" />
     </header>
+      <nav className="sheet" id="sheet" hidden={!open} aria-label="Sections">
+        {LINKS.map(([href, label], i) => (
+          <a key={href} href={href} onClick={() => setOpen(false)}>{label}<span>{String(i + 1).padStart(2, '0')}</span></a>
+        ))}
+        <a className="btn btn--primary btn--big" href="#signup" onClick={() => setOpen(false)}>Open a free account</a>
+      </nav>
+    </>
   );
 }

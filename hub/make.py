@@ -30,7 +30,7 @@ PROJECTS = [
     dict(id='obzharka', path='01-obzharka/', name='Obzharka', stack=['GSAP', 'Lenis', 'Scroll video', 'Cart']),
     dict(id='krok', path='02-krok/', name='KROK One', stack=['three.js', 'GSAP', '3D model']),
     dict(id='orbita', path='03-orbita/', name='Orbita', stack=['three.js', 'WebGL', 'GSAP']),
-    dict(id='ledgerly', path='04-ledgerly/', name='Ledgerly', stack=['React', 'Vite', 'View Transitions']),
+    dict(id='ledgerly', path='04-ledgerly/', name='Ledgerly', stack=['React', 'GSAP', 'Lenis']),
     dict(id='desk', path='05-remote-desk/', name='The Remote Desk', stack=['D3.js', 'Real data', 'SVG']),
     dict(id='obrys', path='06-obrys/', name='OBRYS', stack=['Eleventy', 'Multi-page', 'View Transitions']),
     dict(id='shum', path='07-shum/', name='SHUM', stack=['Svelte 5', 'Web Audio', 'Canvas']),
@@ -79,8 +79,8 @@ T = {
                 good='Tech and engineering companies, startups, B2B firms with a complex product to explain.'),
             'ledgerly': dict(
                 type='Finance app · SaaS landing page',
-                desc='A landing page for an app that helps Ukrainian freelancers bill EU clients and set aside their 5% tax. A working version of the app sits right on the first screen.',
-                tries=['Write an invoice and “receive” the payment', 'Watch 5% go to the tax pot on its own', 'Work out how much you would save on fees', 'Compare the plans'],
+                desc='A landing page for an app that helps Ukrainian freelancers bill EU clients and set aside their 5% tax. The first screen cycles through the app’s own screens, and a working version sits right under it.',
+                tries=['Write an invoice and “receive” the payment', 'Watch 5% go to the tax pot on its own', 'Work out how much you would save on fees', 'Scroll and watch the ledger open up'],
                 good='Apps and online services, fintech, any product sold by subscription.'),
             'desk': dict(
                 type='Data story · interactive report',
@@ -183,8 +183,8 @@ T = {
                 good='Технологічні та інженерні компанії, стартапи, B2B-бізнес зі складним продуктом.'),
             'ledgerly': dict(
                 type='Фінансовий застосунок · лендінг онлайн-сервісу',
-                desc='Лендінг застосунку, який допомагає українським ФОПам виставляти рахунки клієнтам з ЄС і відкладати 5% податку. Робоча версія застосунку — просто на першому екрані.',
-                tries=['Створіть рахунок і «отримайте» оплату', 'Подивіться, як 5% самі йдуть на податки', 'Порахуйте, скільки заощадите на комісіях', 'Порівняйте тарифи'],
+                desc='Лендінг застосунку, який допомагає українським ФОПам виставляти рахунки клієнтам з ЄС і відкладати 5% податку. Перший екран показує справжні екрани застосунку, а робоча версія — одразу під ним.',
+                tries=['Створіть рахунок і «отримайте» оплату', 'Подивіться, як 5% самі йдуть на податки', 'Порахуйте, скільки заощадите на комісіях', 'Гортайте й дивіться, як відкривається книга обліку'],
                 good='Застосунки й онлайн-сервіси, фінтех, будь-який продукт за підпискою.'),
             'desk': dict(
                 type='Історія з даними · інтерактивний звіт',

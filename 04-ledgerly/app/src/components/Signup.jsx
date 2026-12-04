@@ -32,8 +32,11 @@ export default function Signup({ plan, setPlan }) {
   };
 
   return (
-    <section className="signup" id="signup" aria-labelledby="signup-h">
-      <img className="signup__photo" src="media/balcony.webp" alt="A freelancer working on a laptop on a sunny balcony" width="1600" height="900" loading="lazy" />
+    <section className="sec sec--dark signup" id="signup" aria-labelledby="signup-h">
+      <div className="wrap signup__grid">
+      <div className="signup__photo">
+        <img src="media/balcony.webp" alt="A freelancer working on a laptop on a sunny balcony" width="1600" height="900" loading="lazy" />
+      </div>
       <div className="signup__card">
         {done ? (
           <div className="signup__done" role="status">
@@ -44,11 +47,12 @@ export default function Signup({ plan, setPlan }) {
         ) : (
           <form onSubmit={submit} noValidate>
             <h2 id="signup-h">Open your euro account in about ten minutes</h2>
-            <p>You need your FOP extract and a Diia sign-in. No branch visit, no paperwork by post.</p>
+            <p>You need your FOP extract and a Diia sign‑in. There is no branch to visit and nothing to post.</p>
             <div className="signup__row">
               <label className="field">
                 <span>Email</span>
                 <input id="signup-email" ref={inputRef} type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} aria-invalid={!!err} aria-describedby="signup-err" placeholder="you@studio.com" />
+                {err && <em className="field__err" id="signup-err">{err}</em>}
               </label>
               <label className="field field--plan">
                 <span>Plan</span>
@@ -56,12 +60,13 @@ export default function Signup({ plan, setPlan }) {
                   {PLANS.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
                 </select>
               </label>
-              <button className="btn btn--green" type="submit">Send me the link</button>
+              <button className="btn btn--primary" type="submit">Send me the link</button>
             </div>
-            {err && <em className="field__err" id="signup-err">{err}</em>}
           </form>
         )}
       </div>
+      </div>
+      <p className="closeword" aria-hidden="true">Ledgerly</p>
     </section>
   );
 }
